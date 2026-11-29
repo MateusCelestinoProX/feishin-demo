@@ -389,4 +389,33 @@
             window.location.hash = '#/library/songs';
         }
     } catch (e) {}
+
+    // ---- 3. Web Audio Context Tracker & Auto-Resume on User Interaction ----
+    try {
+        const _AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (_AudioCtx) {
+            window.__activeAudioContexts = window.__activeAudioContexts || [];
+            const WrappedAudioCtx = function(...args) {
+                const ctx = new _AudioCtx(...args);
+                window.__activeAudioContexts.push(ctx);
+                return ctx;
+            };
+            WrappedAudioCtx.prototype = _AudioCtx.prototype;
+            window.AudioContext = WrappedAudioCtx;
+            if (window.webkitAudioContext) window.webkitAudioContext = WrappedAudioCtx;
+
+            const resumeAllContexts = () => {
+                (window.__activeAudioContexts || []).forEach(ctx => {
+                    try {
+                        if (ctx && (ctx.state === 'suspended' || ctx.state === 'interrupted')) {
+                            ctx.resume().catch(() => {});
+                        }
+                    } catch (e) {}
+                });
+            };
+            ['click', 'pointerdown', 'keydown', 'touchstart'].forEach(evt => {
+                document.addEventListener(evt, resumeAllContexts, { passive: true });
+            });
+        }
+    } catch (e) {}
 })();

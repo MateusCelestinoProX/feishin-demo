@@ -37,12 +37,31 @@
         ensureSongMetadata(song);
         songIdMap[song.id] = song;
         songIdMap[String(idx + 1)] = song;
+        if (song._uniqueId) songIdMap[song._uniqueId] = song;
+        songIdMap[DEMO_SERVER_ID + '-' + song.id] = song;
+        songIdMap['FsiBb_mTdwLVTb1o_94bm-' + song.id] = song;
+        if (song.path) songIdMap[song.path] = song;
+
         if (song.coverArt) coverIdMap[song.coverArt] = song.localCoverUrl;
         coverIdMap[song.id] = song.localCoverUrl;
+        if (song._uniqueId) coverIdMap[song._uniqueId] = song.localCoverUrl;
+        coverIdMap[DEMO_SERVER_ID + '-' + song.id] = song.localCoverUrl;
+        coverIdMap['FsiBb_mTdwLVTb1o_94bm-' + song.id] = song.localCoverUrl;
         if (song.albumId) coverIdMap[song.albumId] = song.localCoverUrl;
         if (song.artistId) coverIdMap[song.artistId] = song.localCoverUrl;
+        if (song.path) coverIdMap[song.path] = song.localCoverUrl;
+
         audioUrlMap[song.id] = song.localAudioUrl;
         audioUrlMap[String(idx + 1)] = song.localAudioUrl;
+        if (song._uniqueId) audioUrlMap[song._uniqueId] = song.localAudioUrl;
+        audioUrlMap[DEMO_SERVER_ID + '-' + song.id] = song.localAudioUrl;
+        audioUrlMap['FsiBb_mTdwLVTb1o_94bm-' + song.id] = song.localAudioUrl;
+        if (song.path) audioUrlMap[song.path] = song.localAudioUrl;
+        if (song.path) {
+            const fileName = song.path.substring(song.path.lastIndexOf('/') + 1);
+            audioUrlMap[fileName] = song.localAudioUrl;
+            coverIdMap[fileName] = song.localCoverUrl;
+        }
     });
 
     Object.values(db.albums || {}).forEach(album => {
@@ -860,13 +879,18 @@
         if (origMediaSrc && origMediaSrc.set) {
             Object.defineProperty(HTMLMediaElement.prototype, 'src', {
                 set: function(val) {
-                    if (typeof val === 'string' && val.includes('stream.view')) {
-                        const m = val.match(/id=([^&]+)/);
-                        const id = m ? decodeURIComponent(m[1]) : '';
-                        const localPath = audioUrlMap[id] || db.songs[0]?.localAudioUrl;
-                        if (localPath) {
-                            console.debug(`[Audio Hook] Mapping stream.view (id: ${id}) -> ${localPath}`);
-                            val = localPath;
+                    if (typeof val === 'string') {
+                        if (val.includes('stream.view')) {
+                            const m = val.match(/id=([^&]+)/);
+                            const id = m ? decodeURIComponent(m[1]) : '';
+                            const localPath = audioUrlMap[id] || (id ? db.songs.find(s => s.id === id || s._uniqueId === id || s.path?.includes(id))?.localAudioUrl : null) || db.songs[0]?.localAudioUrl;
+                            if (localPath) {
+                                console.debug(`[Audio Hook] Mapping stream.view (id: ${id}) -> ${localPath}`);
+                                val = localPath;
+                            }
+                        } else if (val.includes('Music/')) {
+                            const fileName = val.substring(val.lastIndexOf('/') + 1);
+                            if (audioUrlMap[fileName]) val = audioUrlMap[fileName];
                         }
                     }
                     return origMediaSrc.set.call(this, val);
@@ -883,13 +907,16 @@
                 if (val.includes('stream.view')) {
                     const m = val.match(/id=([^&]+)/);
                     const id = m ? decodeURIComponent(m[1]) : '';
-                    const localPath = audioUrlMap[id] || db.songs[0]?.localAudioUrl;
+                    const localPath = audioUrlMap[id] || (id ? db.songs.find(s => s.id === id || s._uniqueId === id || s.path?.includes(id))?.localAudioUrl : null) || db.songs[0]?.localAudioUrl;
                     if (localPath) val = localPath;
                 } else if (val.includes('getCoverArt.view')) {
                     const m = val.match(/id=([^&]+)/);
                     const id = m ? decodeURIComponent(m[1]) : '';
-                    const localCover = coverIdMap[id] || db.songs[0]?.localCoverUrl;
+                    const localCover = coverIdMap[id] || (id ? db.songs.find(s => s.coverArt === id || s.id === id || s._uniqueId === id)?.localCoverUrl : null) || db.songs[0]?.localCoverUrl;
                     if (localCover) val = localCover;
+                } else if (val.includes('Music/')) {
+                    const fileName = val.substring(val.lastIndexOf('/') + 1);
+                    if (audioUrlMap[fileName]) val = audioUrlMap[fileName];
                 }
             }
             return origSetAttribute.call(this, name, val);
