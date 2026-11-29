@@ -17,19 +17,15 @@
         const splash = document.createElement('div');
         splash.id = 'feishin-demo-splash';
         splash.innerHTML = `
-            <div class="splash-ambient-glow"></div>
-            <div class="splash-content">
-                <div class="splash-logo-wrap">
-                    <div class="splash-logo-ring"></div>
-                    <div class="splash-logo-box">
-                        <svg viewBox="0 0 1024 1024">
-                            <path d="M 512 290.8 C 497.8 290.8 484.9 296.6 475.5 305.9 L 133.9 646.9 C 124.7 656.2 119 668.9 119 683 C 119 711.2 141.8 734 170 734 C 184.1 734 196.8 728.3 206.1 719 L 413.9 511.9 A 103 103 0 0 1 409 480.6 A 103 103 0 0 1 512 377.6 A 103 103 0 0 1 615 480.6 A 103 103 0 0 1 610.1 511.9 L 817.9 719.1 C 827.2 728.3 839.9 734 854 734 C 882.2 734 905 711.2 905 683 C 905 668.9 899.3 656.2 890.1 646.9 L 548.5 305.9 C 539.1 296.6 526.2 290.8 512 290.8 Z"/>
-                            <circle cx="512" cy="480.62" r="43"/>
-                        </svg>
-                    </div>
+            <div class="splash-card">
+                <div class="splash-logo-box">
+                    <svg viewBox="0 0 1024 1024">
+                        <path d="M 512 290.8 C 497.8 290.8 484.9 296.6 475.5 305.9 L 133.9 646.9 C 124.7 656.2 119 668.9 119 683 C 119 711.2 141.8 734 170 734 C 184.1 734 196.8 728.3 206.1 719 L 413.9 511.9 A 103 103 0 0 1 409 480.6 A 103 103 0 0 1 512 377.6 A 103 103 0 0 1 615 480.6 A 103 103 0 0 1 610.1 511.9 L 817.9 719.1 C 827.2 728.3 839.9 734 854 734 C 882.2 734 905 711.2 905 683 C 905 668.9 899.3 656.2 890.1 646.9 L 548.5 305.9 C 539.1 296.6 526.2 290.8 512 290.8 Z"/>
+                        <circle cx="512" cy="480.62" r="43"/>
+                    </svg>
                 </div>
                 <h1 class="splash-title">Feishin</h1>
-                <div class="splash-subtitle">macOS Native Client • Web Edition</div>
+                <div class="splash-subtitle">Music Studio • Web Edition</div>
                 <div class="splash-progress-track">
                     <div class="splash-progress-bar" id="splash-bar"></div>
                 </div>
@@ -42,10 +38,9 @@
         const status = document.getElementById('splash-status');
 
         const steps = [
-            { p: 25, msg: "Carregando catálogo de faixas masterizadas..." },
-            { p: 55, msg: "Inicializando decodificadores de áudio..." },
-            { p: 80, msg: "Configurando pipeline de shaders WebGL..." },
-            { p: 100, msg: "Interface pronta. Carregando..." }
+            { p: 30, msg: "Carregando catálogo de faixas..." },
+            { p: 65, msg: "Compilando pipeline gráfico WebGL..." },
+            { p: 100, msg: "Pronto." }
         ];
 
         let i = 0;

@@ -14,7 +14,9 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(circle at 50% 30%, #1e1038 0%, #0d091a 45%, #05030a 100%);
+    background: rgba(0, 0, 0, 0.18);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     color: #ffffff;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), filter 0.75s ease;
@@ -24,110 +26,93 @@
 
 #feishin-demo-splash.splash-exit {
     opacity: 0;
-    transform: scale(1.05);
-    filter: blur(12px);
+    transform: scale(1.04);
+    filter: blur(16px);
     pointer-events: none;
 }
 
 .splash-ambient-glow {
-    position: absolute;
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, rgba(168, 85, 247, 0.28) 0%, rgba(6, 182, 212, 0.15) 50%, transparent 70%);
-    filter: blur(60px);
-    animation: splashGlowPulse 4s ease-in-out infinite alternate;
-    pointer-events: none;
-    z-index: 1;
+    display: none;
 }
 
-@keyframes splashGlowPulse {
-    0% { transform: scale(0.9) translate(-5%, -5%); opacity: 0.6; }
-    100% { transform: scale(1.15) translate(5%, 5%); opacity: 1; }
-}
-
-.splash-content {
+.splash-card {
     position: relative;
     z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding: 24px;
-    max-width: 480px;
+    padding: 36px 40px;
+    max-width: 420px;
+    width: calc(100% - 48px);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(32px) saturate(180%);
+    -webkit-backdrop-filter: blur(32px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-top: 1px solid rgba(255, 255, 255, 0.32);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    animation: splashCardEntrance 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.splash-logo-wrap {
-    position: relative;
-    width: 88px;
-    height: 88px;
-    margin-bottom: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.splash-logo-ring {
-    position: absolute;
-    inset: -6px;
-    border-radius: 50%;
-    border: 2px dashed rgba(168, 85, 247, 0.5);
-    animation: splashSpin 12s linear infinite;
-}
-
-@keyframes splashSpin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+@keyframes splashCardEntrance {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.96);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 .splash-logo-box {
-    width: 76px;
-    height: 76px;
-    border-radius: 20px;
-    background: linear-gradient(135deg, rgba(147, 51, 234, 0.6) 0%, rgba(59, 130, 246, 0.6) 100%);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    box-shadow: 0 12px 30px rgba(124, 58, 237, 0.45);
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     display: flex;
     align-items: center;
     justify-content: center;
+    margin-bottom: 18px;
 }
 
 .splash-logo-box svg {
-    width: 44px;
-    height: 44px;
+    width: 34px;
+    height: 34px;
     fill: #ffffff;
-    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
 }
 
 .splash-title {
-    font-size: 32px;
-    font-weight: 800;
-    letter-spacing: 4px;
-    margin: 0 0 6px 0;
-    background: linear-gradient(135deg, #ffffff 30%, #c084fc 80%, #38bdf8 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin: 0 0 4px 0;
+    color: #ffffff;
+    background: none;
+    -webkit-text-fill-color: initial;
     text-transform: uppercase;
 }
 
 .splash-subtitle {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    color: rgba(255, 255, 255, 0.65);
-    margin: 0 0 28px 0;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0 0 24px 0;
     text-transform: uppercase;
 }
 
 .splash-progress-track {
-    width: 240px;
-    height: 4px;
-    background: rgba(255, 255, 255, 0.1);
+    width: 220px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.12);
     border-radius: 999px;
     overflow: hidden;
     position: relative;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
 }
 
 .splash-progress-bar {
@@ -136,24 +121,17 @@
     left: 0;
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, #a855f7, #06b6d4, #a855f7);
-    background-size: 200% 100%;
+    background: #ffffff;
     border-radius: 999px;
     transition: width 0.3s ease-out;
-    animation: splashShimmer 2s linear infinite;
-    box-shadow: 0 0 12px rgba(168, 85, 247, 0.8);
-}
-
-@keyframes splashShimmer {
-    0% { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
 }
 
 .splash-status-text {
-    font-size: 13px;
+    font-size: 12px;
     color: rgba(255, 255, 255, 0.6);
     font-weight: 400;
-    min-height: 20px;
+    min-height: 18px;
 }
 
 /* 2. Root App Smooth Reveal */
