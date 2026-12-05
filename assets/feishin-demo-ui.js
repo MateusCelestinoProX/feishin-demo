@@ -12,8 +12,15 @@
             .catch(err => console.debug('[Demo SW] Notice:', err.message));
     }
 
-    // 2. Build Authentic Desktop macOS Splash Screen
+    // 2. Build Authentic Desktop macOS Splash Screen (strictly once per page load)
     function createSplashScreen() {
+        if (window.__FEISHIN_DEMO_SPLASH_SHOWN__ || document.getElementById('feishin-demo-splash')) {
+            const root = document.getElementById('root');
+            if (root) root.classList.add('app-revealed');
+            return;
+        }
+        window.__FEISHIN_DEMO_SPLASH_SHOWN__ = true;
+
         const splash = document.createElement('div');
         splash.id = 'feishin-demo-splash';
         splash.innerHTML = `
@@ -65,9 +72,9 @@
         }
     }
 
-    // Initialize when DOM is ready
+    // Initialize when DOM is ready (once per page load / F5)
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', createSplashScreen);
+        document.addEventListener('DOMContentLoaded', createSplashScreen, { once: true });
     } else {
         createSplashScreen();
     }
