@@ -133,10 +133,17 @@
         localStorage.setItem('umami.disabled', '1');
         localStorage.setItem('feishin_telemetry_disabled', '1');
 
-        // Settings optimizations
+        // Settings optimizations (preserving version 34 to avoid Zustand migration bugs)
+        if (localStorage.getItem('fs_demo_settings_v34') !== '1') {
+            localStorage.removeItem('store_settings');
+            localStorage.setItem('fs_demo_settings_v34', '1');
+        }
         const rawSettings = localStorage.getItem('store_settings');
-        let settings = rawSettings ? JSON.parse(rawSettings) : { state: {} };
+        let settings = rawSettings ? JSON.parse(rawSettings) : { state: {}, version: 34 };
         if (!settings.state) settings.state = {};
+        if (settings.version !== 34) settings.version = 34;
+        if (!settings.state.general) settings.state.general = {};
+        settings.state.general.language = 'pt-BR';
         if (!settings.state.playback) settings.state.playback = {};
         settings.state.playback.volume = 100;
         settings.state.playback.transcode = 'none';

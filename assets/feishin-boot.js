@@ -329,30 +329,43 @@
 
 
 
-        // ---- 4. Configuração Nativa macOS Desktop (Sidebar, WindowBar & Fila) ----
+        // ---- 4. Configuração Nativa Desktop (Sidebar, WindowBar, Idioma PT-BR & Fila) ----
         const defaultMacSidebar = [
-            { disabled: false, id: 'Home', label: 'Início', route: '/home' },
+            { disabled: true, id: 'Now Playing', label: 'Tocando agora', route: '/now-playing' },
+            { disabled: true, id: 'Search', label: 'Pesquisar', route: '/search/song' },
+            { disabled: true, id: 'Home', label: 'Início', route: '/home' },
             { disabled: false, id: 'Tracks', label: 'Músicas', route: '/library/songs' },
-            { disabled: false, id: 'Albums', label: 'Álbuns', route: '/library/albums' },
-            { disabled: false, id: 'Artists', label: 'Artistas', route: '/library/artists' },
-            { disabled: false, id: 'Folders', label: 'Pastas', route: '/library/folders' },
+            { disabled: true, id: 'Albums', label: 'Álbuns', route: '/library/albums' },
+            { disabled: false, id: 'Artists', label: 'Artistas do álbum', route: '/library/album-artists' },
+            { disabled: false, id: 'Artists-all', label: 'Artistas', route: '/library/artists' },
             { disabled: false, id: 'Genres', label: 'Gêneros', route: '/library/genres' },
+            { disabled: false, id: 'Folders', label: 'Pastas', route: '/library/folders' },
             { disabled: false, id: 'Playlists', label: 'Playlists', route: '/playlists' },
-            { disabled: false, id: 'Favorites', label: 'Favoritos', route: '/favorites' }
+            { disabled: false, id: 'Favorites', label: 'Favoritos', route: '/favorites' },
+            { disabled: true, id: 'Collections', label: 'Coleções', route: '' },
+            { disabled: true, id: 'Radio', label: 'Estações de rádio', route: '/radio' },
+            { disabled: true, id: 'Settings', label: 'Configurações', route: '/settings' }
         ];
+
+        // Limpar cache antigo de store_settings (version: 11) que causava duplicação de sidebar e idioma EN
+        if (localStorage.getItem('fs_demo_settings_v34') !== '1') {
+            localStorage.removeItem('store_settings');
+            localStorage.setItem('fs_demo_settings_v34', '1');
+        }
 
         const rawSettings = localStorage.getItem('store_settings');
         let settingsObj = null;
         try {
             settingsObj = rawSettings ? JSON.parse(rawSettings) : null;
         } catch(e) {}
-        if (!settingsObj || !settingsObj.state) {
-            settingsObj = { state: {}, version: 11 };
+        if (!settingsObj || !settingsObj.state || settingsObj.version !== 34) {
+            settingsObj = { state: {}, version: 34 };
         }
         if (!settingsObj.state.window) settingsObj.state.window = {};
-        settingsObj.state.window.windowBarStyle = 'macos';
+        settingsObj.state.window.windowBarStyle = 'native';
         settingsObj.state.window.windowBarTrackinfo = true;
         if (!settingsObj.state.general) settingsObj.state.general = {};
+        settingsObj.state.general.language = 'pt-BR';
         settingsObj.state.general.confirmQueueChanges = false;
         settingsObj.state.general.sidebarItems = defaultMacSidebar;
         localStorage.setItem('store_settings', JSON.stringify(settingsObj));
