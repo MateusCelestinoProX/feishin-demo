@@ -401,6 +401,26 @@
             sessionStorage.setItem('feishin_session_started', 'true');
             window.location.hash = '#/library/songs';
         }
+
+        // Propagar navegações pushState/replaceState do React Router para módulos customizados
+        if (window.history && !window.history.__feishinPatched) {
+            window.history.__feishinPatched = true;
+            const notifyRoute = () => {
+                queueMicrotask(() => window.dispatchEvent(new CustomEvent('feishin:routechange')));
+            };
+            const origPush = window.history.pushState;
+            const origReplace = window.history.replaceState;
+            window.history.pushState = function() {
+                const res = origPush.apply(this, arguments);
+                notifyRoute();
+                return res;
+            };
+            window.history.replaceState = function() {
+                const res = origReplace.apply(this, arguments);
+                notifyRoute();
+                return res;
+            };
+        }
     } catch (e) {}
 
     // ---- 3. Web Audio Context Tracker & Auto-Resume on User Interaction ----

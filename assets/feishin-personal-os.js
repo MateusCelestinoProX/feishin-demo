@@ -593,23 +593,18 @@ if (typeof window !== 'undefined') {
   // 5.9. Visual Previews & Art Map for Background Cards
   const BACKGROUND_PREVIEWS = {
     gym: {
-      thumb: "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/gym/012f4996731b766a5f6fce9ae5fa16a0.jpg",
       gradient: "linear-gradient(135deg, #18181b, #27272a)"
     },
     flowers: {
-      thumb: "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/flowers/59da96db902a205e9f90e651a4bcaa72.jpg",
       gradient: "linear-gradient(135deg, #500724, #831843)"
     },
     red: {
-      thumb: "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/red/08c3aa3a5c3631b23cec57233f5c365c.jpg",
       gradient: "linear-gradient(135deg, #450a0a, #7f1d1d)"
     },
     soft: {
-      thumb: "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/soft/05f22143098023a6978520a73a77637e.jpg",
       gradient: "linear-gradient(135deg, #1e1b4b, #3730a3)"
     },
     motivation: {
-      thumb: "https://kbqxzmyasstdvvbfymft.supabase.co/storage/v1/object/public/binaural-backgrounds/motivation/1000427297.jpg",
       gradient: "linear-gradient(135deg, #1c1917, #44403c)"
     },
     api: {

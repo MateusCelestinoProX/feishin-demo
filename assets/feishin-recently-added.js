@@ -1508,9 +1508,10 @@
     }, 16);
   }
 
-  // Navigation listeners
+  // Navigation listeners (hashchange, popstate + React Router pushState/replaceState)
   window.addEventListener('hashchange', scheduleMount);
   window.addEventListener('popstate', scheduleMount);
+  window.addEventListener('feishin:routechange', scheduleMount);
 
   // Window resize handler to switch smoothly between desktop table and mobile list
   let lastResizeWidth = window.innerWidth;

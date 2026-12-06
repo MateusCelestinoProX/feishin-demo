@@ -1294,6 +1294,9 @@
   window.addEventListener('popstate', () => {
     scheduleMount();
   });
+  window.addEventListener('feishin:routechange', () => {
+    scheduleMount();
+  });
   setInterval(() => {
     const hash = window.location.hash || '';
     const shouldShow = hash.includes('analytics') || (activeTab === 'analytics' && (hash === '#/' || hash === '' || hash.includes('home')));

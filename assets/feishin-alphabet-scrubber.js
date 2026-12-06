@@ -69,6 +69,7 @@
 
       window.addEventListener('hashchange', checkRoute);
       window.addEventListener('popstate', checkRoute);
+      window.addEventListener('feishin:routechange', checkRoute);
 
       // Observer reativo para modais e tela de configurações
       const stateObserver = new MutationObserver(() => {
@@ -246,7 +247,7 @@
 
     mount() {
       if (this.container && document.body.contains(this.container)) {
-        this.container.style.display = 'flex';
+        this.container.style.setProperty('display', 'flex', 'important');
         return;
       }
       const scroller = document.querySelector('.fs-item-table-list-module-height-100');
@@ -259,10 +260,10 @@
 
     unmount() {
       if (this.container) {
-        this.container.style.display = 'none';
+        this.container.style.setProperty('display', 'none', 'important');
       }
       if (this.hud) {
-        this.hud.style.display = 'none';
+        this.hud.style.setProperty('display', 'none', 'important');
       }
     }
 
