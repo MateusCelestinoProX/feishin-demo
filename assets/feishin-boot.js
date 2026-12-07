@@ -278,15 +278,35 @@
         localStorage.setItem('store_player', JSON.stringify(cleanPlayerState));
 
         const rawFs = localStorage.getItem('store_full_screen_player');
-        if (rawFs) {
-            try {
-                const parsedFs = JSON.parse(rawFs);
-                if (parsedFs?.state && parsedFs.state.expanded) {
-                    parsedFs.state.expanded = false;
-                    localStorage.setItem('store_full_screen_player', JSON.stringify(parsedFs));
-                }
-            } catch (e) {}
+        let parsedFs = null;
+        try {
+            parsedFs = rawFs ? JSON.parse(rawFs) : null;
+        } catch (e) {}
+        if (!parsedFs || !parsedFs.state) {
+            parsedFs = {
+                state: {
+                    activeTab: 'queue',
+                    coverArtSize: 75,
+                    dynamicBackground: true,
+                    dynamicImageBlur: 6,
+                    dynamicIsImage: false,
+                    expanded: false,
+                    opacity: 25,
+                    playerItemAlignment: 'center',
+                    titleDisplayType: 'scroll',
+                    titleLineCount: 1,
+                    useImageAspectRatio: false,
+                    visualizerExpanded: false
+                },
+                version: 5
+            };
+        } else {
+            parsedFs.state.expanded = false;
+            if (localStorage.getItem('fs_demo_settings_v35') !== '1' && !parsedFs.state.activeTab) {
+                parsedFs.state.activeTab = 'queue';
+            }
         }
+        localStorage.setItem('store_full_screen_player', JSON.stringify(parsedFs));
 
         if (typeof indexedDB !== 'undefined') {
             const req = indexedDB.open('keyval-store');
@@ -347,10 +367,29 @@
             { disabled: true, id: 'Settings', label: 'Configurações', route: '/settings' }
         ];
 
-        // Limpar cache antigo de store_settings (version: 11) que causava duplicação de sidebar e idioma EN
-        if (localStorage.getItem('fs_demo_settings_v34') !== '1') {
+        const defaultPlayerItems = [
+            { disabled: false, id: 'title' },
+            { disabled: false, id: 'artist' },
+            { disabled: false, id: 'album' },
+            { disabled: false, id: 'bit_rate' },
+            { disabled: false, id: 'codec' },
+            { disabled: false, id: 'year' },
+            { disabled: false, id: 'genres' },
+            { disabled: true, id: 'bit_depth' },
+            { disabled: true, id: 'bpm' },
+            { disabled: true, id: 'date' },
+            { disabled: true, id: 'disc_number' },
+            { disabled: true, id: 'release_date' },
+            { disabled: true, id: 'release_type' },
+            { disabled: true, id: 'release_year' },
+            { disabled: true, id: 'sample_rate' },
+            { disabled: true, id: 'track_number' }
+        ];
+
+        // Limpar cache antigo de store_settings para garantir playerItems, sidebar e idioma PT-BR
+        if (localStorage.getItem('fs_demo_settings_v35') !== '1') {
             localStorage.removeItem('store_settings');
-            localStorage.setItem('fs_demo_settings_v34', '1');
+            localStorage.setItem('fs_demo_settings_v35', '1');
         }
 
         const rawSettings = localStorage.getItem('store_settings');
@@ -368,6 +407,9 @@
         settingsObj.state.general.language = 'pt-BR';
         settingsObj.state.general.confirmQueueChanges = false;
         settingsObj.state.general.sidebarItems = defaultMacSidebar;
+        if (!Array.isArray(settingsObj.state.general.playerItems) || settingsObj.state.general.playerItems.every(function (p) { return p && p.disabled; })) {
+            settingsObj.state.general.playerItems = defaultPlayerItems;
+        }
         localStorage.setItem('store_settings', JSON.stringify(settingsObj));
 
         // Ensure sidebar is open on desktop macOS and filter sidebar starts collapsed

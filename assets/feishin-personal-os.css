@@ -1583,11 +1583,13 @@ button.fs-player-button-module-main svg {
 
 .fs-full-screen-player-image-module-player-container {
     display: flex !important;
+    flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
     width: 100% !important;
     height: 100% !important;
-    padding: 1.5rem !important;
+    padding: 1.5rem 2rem !important;
+    gap: 0.25rem !important;
 }
 
 .fs-full-screen-player-image-module-image-container {
@@ -1599,13 +1601,28 @@ button.fs-player-button-module-main svg {
     backdrop-filter: blur(var(--personal-os-glass-blur, 28px)) saturate(200%) !important;
     -webkit-backdrop-filter: blur(var(--personal-os-glass-blur, 28px)) saturate(200%) !important;
     box-shadow: 0 30px 80px rgba(0, 0, 0, 0.60), inset 0 1px 2px rgba(255, 255, 255, 0.40) !important;
-    max-height: 65vh !important;
-    max-width: 65vh !important;
+    max-height: min(50vh, 440px) !important;
+    max-width: min(50vh, 440px) !important;
+    margin-bottom: 1.25rem !important;
     aspect-ratio: 1 / 1 !important;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
+}
+
+.fs-shared-full-screen-player-metadata-module-metadata-container {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.4rem !important;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75) !important;
+}
+
+.fs-shared-full-screen-player-metadata-module-metadata-container .mantine-Badge-root {
+    background: rgba(255, 255, 255, 0.10) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    color: rgba(255, 255, 255, 0.90) !important;
+    backdrop-filter: blur(12px) !important;
 }
 
 .fs-full-screen-player-image-module-image {
@@ -1677,6 +1694,15 @@ body.feishin-tp-open #feishin-alphabet-hud,
     display: none !important;
 }
 
+.fs-full-screen-player-queue-module-grid-container > div {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 10px !important;
+    box-sizing: border-box !important;
+}
+
 /* Fila de reprodução interna no reprodutor */
 .fs-full-screen-player-queue-module-queue-container {
     height: 100% !important;
@@ -1685,6 +1711,10 @@ body.feishin-tp-open #feishin-alphabet-hud,
     box-sizing: border-box !important;
     border-radius: 24px !important;
     overflow: hidden !important;
+}
+
+.fs-full-screen-player-queue-module-grid-container [role="row"] {
+    color: rgba(255, 255, 255, 0.92) !important;
 }
 
 .fs-full-screen-player-queue-module-grid-container .fs-item-table-list-module-item-table-container,

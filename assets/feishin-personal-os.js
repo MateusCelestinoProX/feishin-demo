@@ -1456,12 +1456,12 @@ if (typeof window !== 'undefined') {
         if (changed) localStorage.setItem('store_app', JSON.stringify(parsed));
       }
 
-      // Enforce activeTab: "queue" in full-screen player
+      // Ensure default activeTab is "queue" only if store_full_screen_player is missing or unset
       if (!isMobile) {
         const rawFs = localStorage.getItem('store_full_screen_player');
         if (rawFs) {
           const parsedFs = JSON.parse(rawFs);
-          if (parsedFs?.state && parsedFs.state.activeTab !== 'queue') {
+          if (parsedFs?.state && parsedFs.state.activeTab === undefined) {
             parsedFs.state.activeTab = 'queue';
             localStorage.setItem('store_full_screen_player', JSON.stringify(parsedFs));
           }
@@ -1843,39 +1843,14 @@ if (typeof window !== 'undefined') {
   }
 
   // ==========================================================================
-  // CONTROLE GLOBAL DE PERMISSÃO DA FILA DE REPRODUÇÃO
-  // Regra Estrita:
-  // Se não tiver nada na fila -> fica só a hero da imagem da track no centro.
-  // Se tiver em fila (playlist ou adicionar a seguir) -> a fila deve aparecer (split 50/50).
-  // ==========================================================================
-  function isQueueAllowedToDisplay() {
-    const hash = window.location.hash || '';
-    const isPlaylistRoute = hash.startsWith('#/playlists/') || hash.startsWith('#/playlist/');
-    const store = (window.__FEISHIN_PLAYER_STORE__ && window.__FEISHIN_PLAYER_STORE__.getState)
-      ? window.__FEISHIN_PLAYER_STORE__.getState()
-      : null;
-    const cur = (typeof store?.getCurrentSong === 'function' ? store.getCurrentSong() : null) || store?.player?.currentSong;
-    const isPlaylistSong = Boolean(cur && (cur._itemType === 'playlist_song' || cur.playlistId));
-    const isPlaylist = isPlaylistRoute || isPlaylistSong;
-
-    const q = store?.getQueue?.();
-    const queueItems = (q && Array.isArray(q.items)) ? q.items : [];
-    const hasEnqueuedItems = Boolean(window.__FEISHIN_HAS_ENQUEUED_ITEMS__) || queueItems.length > 1;
-
-    // Se estiver em playlist E houver faixas OU se o recurso Adicionar a Seguir foi usado (fila > 1)
-    return Boolean((isPlaylist && queueItems.length > 0) || hasEnqueuedItems);
-  }
-
-  // ==========================================================================
-  // 11. CONTROLE INTELIGENTE DE EXIBIÇÃO DA FILA NO REPRODUTOR FULLSCREEN
-  // Se não tiver nada -> fica só a hero image centralizada.
-  // Se tiver em fila -> obviamente a fila aparece dividindo a tela.
+  // 11. CONTROLE DE LAYOUT & SCRUBBER NO REPRODUTOR FULLSCREEN
+  // Respeita integralmente a aba ativa escolhida pelo usuário (Fila, Relacionadas,
+  // Letras ou Visualizador) sem colapsar nem sequestrar o estado nativo.
   // ==========================================================================
   function initPlayerSplitQueue() {
-    console.log('[Personal OS] Ativando Controlador Inteligente de Visibilidade da Fila...');
+    console.log('[Personal OS] Ativando Sincronizador de Layout do Reprodutor Fullscreen...');
 
     const syncVisibility = () => {
-      const allowed = isQueueAllowedToDisplay();
       const fsContainer = document.querySelector('.fs-full-screen-player-module-container');
       const respContainer = document.querySelector('.fs-full-screen-player-module-responsive-container');
       const qg = document.querySelector('.fs-full-screen-player-queue-module-grid-container');
@@ -1893,63 +1868,12 @@ if (typeof window !== 'undefined') {
         }
       }
 
-      if (!allowed) {
-        // Nada na fila: fica só a hero image da track no centro
-        if (respContainer) {
-          respContainer.classList.remove('personal-os-queue-visible');
-        }
-        if (qg) {
-          qg.classList.remove('fs-queue-allowed');
-          qg.classList.add('fs-full-screen-player-queue-module-grid-container-collapsed');
-        }
-        if (window.__FEISHIN_FS_STORE__?.getState) {
-          try {
-            const fsState = window.__FEISHIN_FS_STORE__.getState();
-            if (fsState?.activeTab === 'queue') {
-              fsState.actions?.setStore({ activeTab: '' });
-            }
-          } catch (e) {}
-        }
-        try {
-          const rawFs = localStorage.getItem('store_full_screen_player');
-          if (rawFs) {
-            const parsedFs = JSON.parse(rawFs);
-            if (parsedFs?.state && parsedFs.state.activeTab === 'queue') {
-              parsedFs.state.activeTab = '';
-              localStorage.setItem('store_full_screen_player', JSON.stringify(parsedFs));
-            }
-          }
-        } catch (e) {}
-      } else {
-        // Tiver em fila: obviamente a fila aparece!
-        if (respContainer) {
-          respContainer.classList.add('personal-os-queue-visible');
-        }
-        if (qg) {
-          qg.classList.add('fs-queue-allowed');
-          qg.classList.remove('fs-full-screen-player-queue-module-grid-container-collapsed');
-        }
-        if (window.__FEISHIN_FS_STORE__?.getState) {
-          try {
-            const fsState = window.__FEISHIN_FS_STORE__.getState();
-            if (fsState?.activeTab !== 'queue') {
-              fsState.actions?.setStore({ activeTab: 'queue' });
-            }
-          } catch (e) {}
-        }
-        try {
-          const rawFs = localStorage.getItem('store_full_screen_player');
-          const parsedFs = rawFs ? JSON.parse(rawFs) : null;
-          if (parsedFs?.state && parsedFs.state.activeTab !== 'queue') {
-            parsedFs.state.activeTab = 'queue';
-            localStorage.setItem('store_full_screen_player', JSON.stringify(parsedFs));
-          }
-        } catch (e) {}
-        if (qg && (qg.classList.contains('fs-full-screen-player-queue-module-grid-container-collapsed') || qg.children.length === 0)) {
-          const queueControls = document.querySelector('.fs-full-screen-player-queue-module-controls-container');
-          const btns = queueControls ? queueControls.querySelectorAll('button') : [];
-          if (btns[0]) btns[0].click();
-        }
+      const panelOpen = Boolean(qg && !qg.classList.contains('fs-full-screen-player-queue-module-grid-container-collapsed'));
+      if (respContainer) {
+        respContainer.classList.toggle('personal-os-queue-visible', panelOpen);
+      }
+      if (qg) {
+        qg.classList.toggle('fs-queue-allowed', panelOpen);
       }
     };
 
@@ -1962,27 +1886,10 @@ if (typeof window !== 'undefined') {
       });
     }
 
-    const fsContainer = document.querySelector('.fs-full-screen-player-module-container') || document.getElementById('feishin-track-page');
-    if (fsContainer) {
-      const playerObserver = new MutationObserver(debouncedSyncVisibility);
-      playerObserver.observe(fsContainer, { childList: true });
-    }
+    const rootObserver = new MutationObserver(debouncedSyncVisibility);
+    rootObserver.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
     window.addEventListener('hashchange', debouncedSyncVisibility);
-
-    // Redireciona clique no botão de fila da dock inferior
-    window.addEventListener('click', (e) => {
-      const queueToggle = e.target.closest('.fs-playerbar-module-right-grid-item button');
-      if (queueToggle && queueToggle.querySelector('rect[width="18"]')) {
-        const allowed = isQueueAllowedToDisplay();
-        if (!allowed) {
-          e.preventDefault();
-          e.stopPropagation();
-          const cover = document.querySelector('.fs-left-controls-module-image') || document.querySelector('#player-bar img');
-          cover?.click();
-          syncVisibility();
-        }
-      }
-    }, true);
+    syncVisibility();
   }
 
   // ==========================================================================

@@ -134,9 +134,9 @@
         localStorage.setItem('feishin_telemetry_disabled', '1');
 
         // Settings optimizations (preserving version 34 to avoid Zustand migration bugs)
-        if (localStorage.getItem('fs_demo_settings_v34') !== '1') {
+        if (localStorage.getItem('fs_demo_settings_v35') !== '1') {
             localStorage.removeItem('store_settings');
-            localStorage.setItem('fs_demo_settings_v34', '1');
+            localStorage.setItem('fs_demo_settings_v35', '1');
         }
         const rawSettings = localStorage.getItem('store_settings');
         let settings = rawSettings ? JSON.parse(rawSettings) : { state: {}, version: 34 };

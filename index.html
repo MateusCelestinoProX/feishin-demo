@@ -210,7 +210,10 @@
                     convertFuriganaFragment: function(t) { return t; },
                     convertRomaji: function(t) { return t; },
                     convertRomajiTokens: function(t) { return t; },
-                    parseLyricsTextTokens: function(t) { return t; }
+                    parseLyricsTextTokens: function(t) { return t; },
+                    getRemoteLyricsBySong: async function() { return null; },
+                    getRemoteLyricsByRemoteId: async function() { return null; },
+                    searchRemoteLyrics: async function() { return []; }
                 }),
                 mpris: null,
                 mpvPlayer: null,

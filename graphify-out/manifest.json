@@ -312,9 +312,9 @@
     "semantic_hash": ""
   },
   "assets/feishin-boot.js": {
-    "mtime": 1796563123.172348,
-    "seen": 1796563639.4089532,
-    "ast_hash": "5b02df7b8d7c315d780d0e547465e0a9",
+    "mtime": 1796655521.8732734,
+    "seen": 1796656233.197854,
+    "ast_hash": "3bc779e6b0b20308e13def93435bc787",
     "semantic_hash": ""
   },
   "assets/feishin-delete-engine.js": {
@@ -324,9 +324,9 @@
     "semantic_hash": ""
   },
   "assets/feishin-demo-engine.js": {
-    "mtime": 1796561890.1448462,
-    "seen": 1796561962.2792242,
-    "ast_hash": "cabe8a6ffe2d13b2e6b2a60c4be84fec",
+    "mtime": 1796655521.9241745,
+    "seen": 1796656233.197862,
+    "ast_hash": "9ba15cecdd60c0c7235ddc99500cee30",
     "semantic_hash": ""
   },
   "assets/feishin-demo-ui.js": {
@@ -336,9 +336,9 @@
     "semantic_hash": ""
   },
   "assets/feishin-personal-os.js": {
-    "mtime": 1796563123.2179763,
-    "seen": 1796563639.408961,
-    "ast_hash": "3f505ab1c7e5d113526a6fe7b1e8e5bd",
+    "mtime": 1796655543.529173,
+    "seen": 1796656233.197868,
+    "ast_hash": "f612b11be5cd1cc0b83d9fccfac81f95",
     "semantic_hash": ""
   },
   "assets/feishin-recently-added.js": {
@@ -894,9 +894,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796513237.277806,
-    "seen": 1796514393.676838,
-    "ast_hash": "57280fad2d9089dd042d0d91282844a5",
+    "mtime": 1796656016.7867508,
+    "seen": 1796656233.198158,
+    "ast_hash": "6a77d384005c080c25baaf7460159c5d",
     "semantic_hash": ""
   },
   "tray-panel.html": {
