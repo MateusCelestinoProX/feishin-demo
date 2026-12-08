@@ -1266,6 +1266,7 @@ if (typeof window !== 'undefined') {
     initTrayBridge();
     initNativeFullScreenSync();
     initFullScreenFreeSpaceDismiss();
+    initPlayerBarClickToOpen();
 
     // Enforce album art staying in playerbar dock corner and queue inside full-screen player
     try {
@@ -1645,6 +1646,108 @@ if (typeof window !== 'undefined') {
           bubbles: true,
           cancelable: true
         }));
+      }
+    }, true);
+  }
+
+  // ==========================================================================
+  // 10b. PLAYERBAR CLICK-TO-OPEN TOCANDO AGORA (FULLSCREEN PLAYER)
+  // Ao clicar em qualquer lugar livre da barra do player (ou no título da faixa),
+  // abre imediatamente a tela "Tocando Agora" (FullScreenPlayer), preservando
+  // botões de controle, sliders de tempo/volume, tags, avaliações e links de artista/álbum.
+  // ==========================================================================
+  function initPlayerBarClickToOpen() {
+    let pointerDownPos = null;
+
+    const isElementVisible = (el) => {
+      if (!el || el.hidden) return false;
+      const style = window.getComputedStyle(el);
+      if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') return false;
+      return el.offsetWidth > 0 || el.offsetHeight > 0 || el.getClientRects().length > 0;
+    };
+
+    window.addEventListener('pointerdown', (e) => {
+      if (e.button === 0) {
+        pointerDownPos = { x: e.clientX, y: e.clientY };
+      }
+    }, true);
+
+    window.addEventListener('click', (e) => {
+      if (e.button !== 0) return;
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+
+      if (pointerDownPos) {
+        const dx = Math.abs(e.clientX - pointerDownPos.x);
+        const dy = Math.abs(e.clientY - pointerDownPos.y);
+        pointerDownPos = null;
+        if (dx > 8 || dy > 8) return;
+      }
+
+      if (window.getSelection && window.getSelection().toString().trim().length > 0) return;
+
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+
+      const playerBar = target.closest('#player-bar, .fs-playerbar-module-container');
+      if (!playerBar) return;
+
+      // Ignora se algum modal, popover ou menu suspenso estiver visível
+      const openModals = Array.from(document.querySelectorAll(
+        '.mantine-Modal-content, .mantine-Popover-dropdown, .mantine-Menu-dropdown, .mantine-Select-dropdown'
+      )).filter(isElementVisible);
+      if (openModals.length > 0) return;
+
+      if (document.getElementById('feishin-kill-switch-dialog-backdrop')) return;
+      const themeModal = document.getElementById('personal-os-shader-modal');
+      if (themeModal && isElementVisible(themeModal)) return;
+
+      // A capa do álbum na barra já alterna o FullScreenPlayer nativamente
+      if (target.closest('.fs-left-controls-module-image')) return;
+
+      // Preserva todos os controles interativos da barra do player
+      const interactive = target.closest(
+        'button, input, select, textarea, ' +
+        '[role="button"], [role="slider"], [role="menuitem"], [role="switch"], [role="checkbox"], ' +
+        '.mantine-ActionIcon-root, .mantine-Slider-root, .mantine-Slider-track, .mantine-Slider-thumb, ' +
+        '.mantine-UnstyledButton-root, .mantine-Menu-dropdown, .mantine-Popover-dropdown, ' +
+        '.fs-button-module-root, .fs-rating-module-root, .fs-track-tag-badge, .fs-track-tag-badges, ' +
+        '.fs-playerbar-slider-module-slider-wrapper, .fs-playerbar-waveform-module-container, canvas, ' +
+        'a:not([href*="/now-playing"]):not(.song-title)'
+      );
+      if (interactive) return;
+
+      // Intercepta clique no título (#/now-playing) para abrir a tela imersiva Tocando Agora
+      const nowPlayingLink = target.closest('a[href*="/now-playing"], .song-title');
+      if (nowPlayingLink) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+
+      const existingFs = document.querySelector('.fs-full-screen-player-module-container');
+      if (existingFs && existingFs.classList.contains('fs-fast-dismiss')) {
+        existingFs.classList.remove('fs-fast-dismiss');
+        existingFs.style.removeProperty('transition');
+        existingFs.style.removeProperty('transform');
+        existingFs.style.removeProperty('opacity');
+        existingFs.style.removeProperty('pointer-events');
+      }
+
+      const fsStoreApi = window.__FEISHIN_FS_STORE__;
+      const fsState = fsStoreApi?.getState?.();
+      const isAlreadyOpen = Boolean(
+        fsState?.expanded ||
+        (existingFs && !existingFs.classList.contains('fs-fast-dismiss') && isElementVisible(existingFs))
+      );
+
+      if (isAlreadyOpen) return;
+
+      if (fsState?.actions?.setStore) {
+        fsState.actions.setStore({ expanded: true });
+      } else if (typeof fsStoreApi?.setState === 'function') {
+        fsStoreApi.setState({ expanded: true });
+      } else {
+        const coverBtn = document.querySelector('.fs-left-controls-module-image');
+        if (coverBtn) coverBtn.click();
       }
     }, true);
   }

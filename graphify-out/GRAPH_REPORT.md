@@ -1,16 +1,16 @@
-# Graph Report - feishin-demo  (2026-12-07)
+# Graph Report - feishin-demo  (2026-12-08)
 
 ## Corpus Check
-- 150 files · ~662,335 words
+- 150 files · ~662,727 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 9120 nodes · 35440 edges · 246 communities (162 shown, 72 thin omitted)
+- 9121 nodes · 35442 edges · 234 communities (157 shown, 65 thin omitted)
 - Extraction: 85% EXTRACTED · 15% INFERRED · 0% AMBIGUOUS · INFERRED: 5374 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b95a2dee`
+- Built from commit: `33ed7a0f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -19,39 +19,39 @@
 - constructor
 - Fs
 - Lt
-- folder-list-route-By-REs_O.js
-- Eu
-- m
-- e
+- G
+- .endsWith
+- s
+- lyrics-settings-modal-BLzimO8L.js
 - o
 - .toJSON
 - mCe
 - three.min.js
 - item-detail-list-CjYNqcsP.js
-- Ts
-- kt
-- e
-- pt
-- t
-- album-detail-route-JOof9fgc.js
+- d2
+- playlist-detail-song-list-route-CZnAfhnF.js
+- item-list-pagination-RZhIH_iF.js
+- copy
+- _T
+- album-artist-detail-route-DmkhEjpB.js
 - en
 - St
 - kP
 - _
-- sidebar-BLJHaOap.js
+- it
 - se
-- playlist-detail-song-list-route-CZnAfhnF.js
+- radio-list-route-xijgO2Hl.js
 - setQueryData
 - webgl-backgrounds.js
 - .copy
-- jg
-- album-artist-detail-route-DmkhEjpB.js
+- Kn
+- visualizer-settings-modal-BNTa4ZQ0.js
 - Ce
 - feishin-tags-engine.js
 - song-edit-context-modal-DGh4JdI9.js
-- oo
+- folder-list-route-By-REs_O.js
 - visualizer-DY_3zGB_.js
-- x
+- uBe
 - list-config-settings-modal-DuH0evOB.js
 - vt
 - .toString
@@ -61,8 +61,8 @@
 - share-item-context-modal-9-HbWLCc.js
 - Yt
 - zb
-- Dr
-- .error
+- Ts
+- .getState
 - At
 - la
 - find
@@ -74,10 +74,9 @@
 - Dh
 - .init
 - login-route-BIIk57lE.js
-- constructor
+- eEe
 - yit
-- initRadar
-- Gs
+- ey
 - dct
 - U
 - Y
@@ -93,24 +92,24 @@
 - K1
 - .createShader
 - search
-- index-DtVGTb_R.js
+- X
 - ks
 - yo
 - playerbar-waveform-RI7r7IxC.js
-- ode
+- F
 - eWe
 - q
 - kot
-- M1
+- Au
 - Lc
-- F
-- Cn
+- S0
+- wo
 - yc
 - xc
 - feishin-personal-os.js
-- mW
+- wo
 - lt
-- jr
+- be
 - nct
 - V
 - Gc
@@ -125,14 +124,14 @@
 - K
 - Rt
 - music-analytics.js
-- .constructor
+- .initDrag
 - extra-BHam7ubk.js
 - ar
-- .update
+- ke
 - ._calcBars
-- xe
+- He
 - FeishinTrackEditor
-- hit
+- .catch
 - Vt
 - iW
 - .update
@@ -141,37 +140,38 @@
 - kt
 - jt
 - xL
-- .endsWith
+- my
 - .resolve
-- mr
+- .getValue
 - audioMotion-analyzer-BdcHGKNF.js
 - Bt
-- x9t
+- Bu
 - wJ
 - iWe
-- lct
+- .remove
 - j
+- base-94pAQ_Bw.js
 - Su
 - le
 - dkt
 - a5t
 - he
 - Li
-- bT
+- o1e
 - N
 - Tt
 - o5t
-- g5t
+- N0
 - pt
 - qh
 - c
 - hJ
-- .remove
+- setOptions
 - $je
-- Na
+- ja
 - createSplashScreen
-- Xt
-- g8
+- Z
+- index-DtVGTb_R.js
 - dge
 - Fs
 - feishin-delete-engine.js
@@ -179,18 +179,18 @@
 - F
 - cje
 - Oo
-- Cde
+- md1-BD9OkXLF.js
 - N9e
 - di
 - ni
 - Ve
 - AlphabetScrubber
 - vercel.json
-- fje
-- l
+- .read
+- .forEach
 - qje
-- .removeAllListeners
-- an
+- cJ
+- Ho
 - 🎵 Feishin — macOS Native Client (Web Edition)
 - ._draw
 - ai
@@ -202,17 +202,17 @@
 - Gy
 - tBe
 - v9e
-- pge
+- nJ
 - p2t
 - ije
-- qze
-- xbt
-- Facebook-BmLdYHKo.js
-- $U
+- Preview-CHKHEDLD.js
+- iAe
+- Mixcloud-C1g7A36t.js
+- SoundCloud-2x6IUpl_.js
 - bc
-- Lpt
+- $
 - at
-- tb
+- ki
 - Hft
 - a1t
 - fr
@@ -220,32 +220,20 @@
 - _ye
 - nt
 - Streamable-CFSeGlWP.js
-- Wistia-B8vk55w7.js
-- gze
-- Zv
-- g9e
-- l9e
-- r
+- g3e
+- gT
+- lje
+- oze
+- EI
 - q1
-- a
-- zje
-- ia
 - G1t
 - .toLowerCase
 - iye
-- D0
-- Ps
 - lye
-- nt
+- bi
 - nye
-- pa
-- yat
-- "src/taglib/audio-file-base.ts"
-- xa
+- Jh
 - sw-demo.js
-- q6t
-- uAe
-- Bzt
 - v1
 - k1t
 - Zft
@@ -277,131 +265,135 @@
 ## Import Cycles
 - None detected.
 
-## Communities (246 total, 72 thin omitted)
+## Communities (234 total, 65 thin omitted)
 
 ### Community 0 - "$_"
 Cohesion: 0.00
-Nodes (625): $_, $1, _3, _3e, _4e, $4t, _5e, _6e (+617 more)
+Nodes (640): $_, $1, _3, _3e, $3t(), _4e, $4t, _5e (+632 more)
 
 ### Community 1 - "constructor"
-Cohesion: 0.06
-Nodes (42): br(), ca, r(), constructor(), d(), u(), Da, v() (+34 more)
+Cohesion: 0.03
+Nodes (100): br(), ci, cl, constructor(), d(), u(), Da, v() (+92 more)
 
 ### Community 2 - "Fs"
-Cohesion: 0.06
-Nodes (36): B7t(), b8t(), D8t(), dFt(), eC(), Fs(), G7t(), gFt() (+28 more)
+Cohesion: 0.04
+Nodes (46): Aot(), b8t(), D8t(), dFt(), eC(), EQt(), F8t(), Fs() (+38 more)
 
 ### Community 3 - "Lt"
-Cohesion: 0.02
-Nodes (18): Hn(), ai, copy(), ec, S(), A(), je, jn() (+10 more)
-
-### Community 4 - "folder-list-route-By-REs_O.js"
 Cohesion: 0.03
-Nodes (208): C(), D, F(), G, O(), U(), V, __vite__mapDeps() (+200 more)
+Nodes (10): S(), A(), ht(), Lt, Ne, re, rh, setDirection() (+2 more)
 
-### Community 5 - "Eu"
-Cohesion: 0.03
-Nodes (74): aht(), B3t(), bat(), bWe(), c6t(), c7(), cBe, d6t() (+66 more)
+### Community 4 - "G"
+Cohesion: 0.04
+Nodes (168): d(), E(), O(), U(), U(), re(), J(), N() (+160 more)
 
-### Community 6 - "m"
-Cohesion: 0.07
-Nodes (169): ade(), aEe, awt, bbt, bde(), h(), bqt(), Bst() (+161 more)
+### Community 5 - ".endsWith"
+Cohesion: 0.04
+Nodes (47): bat(), brt, c6t(), d6t(), d(), Eu(), fqe(), Frt (+39 more)
+
+### Community 6 - "s"
+Cohesion: 0.05
+Nodes (241): ade(), aEe, s(), awt, Aye, d(), f(), m() (+233 more)
+
+### Community 7 - "lyrics-settings-modal-BLzimO8L.js"
+Cohesion: 0.11
+Nodes (28): B, d, S, u, Ge(), Je(), Me(), Oe() (+20 more)
 
 ### Community 8 - "o"
-Cohesion: 0.02
-Nodes (151): _0e(), _9e(), g(), adt(), s(), r(), akt(), bme() (+143 more)
+Cohesion: 0.03
+Nodes (111): _0e(), _9e(), aat(), g(), ACe(), act, adt(), att (+103 more)
 
 ### Community 9 - ".toJSON"
-Cohesion: 0.03
-Nodes (13): ac, Al, clone(), n(), el, Ll, ml, nl (+5 more)
+Cohesion: 0.02
+Nodes (17): Al, bl, r(), dc, n(), dl, el, fl (+9 more)
 
 ### Community 10 - "mCe"
 Cohesion: 0.02
-Nodes (95): _A(), Dg(), gb(), Gw(), Hd(), Lg(), m4(), Nk() (+87 more)
+Nodes (100): bA(), dp(), ds(), eN(), gs(), h4(), i2(), Ib() (+92 more)
 
 ### Community 11 - "three.min.js"
 Cohesion: 0.02
-Nodes (90): to(), _a, Ah, _allocateTargets(), ao(), _applyPMREM(), Ba, _blur() (+82 more)
+Nodes (95): to(), _a, Ah, _allocateTargets(), ao(), _applyPMREM(), Ba, bi() (+87 more)
 
 ### Community 12 - "item-detail-list-CjYNqcsP.js"
-Cohesion: 0.02
-Nodes (159): Qe(), gt(), ht(), jt(), pt, _t(), xt(), Ht() (+151 more)
-
-### Community 13 - "Ts"
-Cohesion: 0.05
-Nodes (74): Ao(), av(), bS(), Ck(), cp(), Cs(), Dw(), E2() (+66 more)
-
-### Community 14 - "kt"
-Cohesion: 0.04
-Nodes (173): Xe(), Ge(), ne(), Pe(), ar(), As(), Dn(), er() (+165 more)
-
-### Community 15 - "e"
-Cohesion: 0.05
-Nodes (25): bindSkeletons(), cl, dl, hl, ic, il(), load(), oc (+17 more)
-
-### Community 16 - "pt"
-Cohesion: 0.05
-Nodes (3): eh, Mh, pt()
-
-### Community 17 - "t"
-Cohesion: 0.08
-Nodes (101): Ce(), ge(), le(), ze(), Y(), ae(), st(), be() (+93 more)
-
-### Community 18 - "album-detail-route-JOof9fgc.js"
 Cohesion: 0.03
-Nodes (117): as(), bs(), cs(), ds(), es(), fs(), gs(), hs() (+109 more)
+Nodes (108): cs(), B3e(), Bl(), c_(), D7, d9(), f7(), _Fe (+100 more)
+
+### Community 13 - "d2"
+Cohesion: 0.06
+Nodes (57): av(), Ci(), Co(), Eb(), Ed(), eTe(), ev(), $f() (+49 more)
+
+### Community 14 - "playlist-detail-song-list-route-CZnAfhnF.js"
+Cohesion: 0.06
+Nodes (102): Un(), $e(), nt(), BU(), Re(), di(), Gi(), Ht (+94 more)
+
+### Community 15 - "item-list-pagination-RZhIH_iF.js"
+Cohesion: 0.10
+Nodes (27): Ey, ae(), At(), Bt(), ct, dt, ee(), Et() (+19 more)
+
+### Community 16 - "copy"
+Cohesion: 0.04
+Nodes (16): ai, clone(), copy(), cs, ec, hs, kl, Ql (+8 more)
+
+### Community 17 - "_T"
+Cohesion: 0.10
+Nodes (82): Ce(), ge(), le(), ze(), Y(), ae(), st(), be() (+74 more)
+
+### Community 18 - "album-artist-detail-route-DmkhEjpB.js"
+Cohesion: 0.02
+Nodes (202): Qe(), An(), ar(), As(), br(), constructor(), cr(), #d() (+194 more)
 
 ### Community 19 - "en"
-Cohesion: 0.06
-Nodes (8): Ea(), en, Ga, ls(), V(), setFromCamera(), update(), wh()
+Cohesion: 0.04
+Nodes (15): Ea(), en, fi(), Ga, jn(), ls(), V(), _s() (+7 more)
 
 ### Community 20 - "St"
-Cohesion: 0.02
-Nodes (16): fs, gs, hs, Jl, kl, Kn, y(), Ql (+8 more)
+Cohesion: 0.04
+Nodes (3): ic, parseMaterials(), St
 
 ### Community 21 - "kP"
-Cohesion: 0.10
-Nodes (34): Df(), ds(), Fu(), jk(), Kk(), Lk(), tE(), To() (+26 more)
+Cohesion: 0.05
+Nodes (74): Ao(), Bw(), c2(), Ck(), cp(), D4(), Db(), Df() (+66 more)
 
 ### Community 22 - "_"
 Cohesion: 0.03
-Nodes (53): _, ae(), at, bs(), bt(), ce(), ct(), dt (+45 more)
+Nodes (54): _, ae(), at, bs(), bt(), ce(), ct(), dt (+46 more)
 
-### Community 23 - "sidebar-BLJHaOap.js"
-Cohesion: 0.06
-Nodes (51): ae, $e(), Ge(), J, K, ke, Pe(), W (+43 more)
+### Community 23 - "it"
+Cohesion: 0.05
+Nodes (60): ae, $e(), Ge(), J, K, ke, Pe(), W (+52 more)
 
 ### Community 24 - "se"
 Cohesion: 0.03
-Nodes (12): ra(), as(), ia, is(), la, oi(), os(), se (+4 more)
+Nodes (10): ra(), as(), ia, is(), la, os(), se, vi() (+2 more)
 
-### Community 25 - "playlist-detail-song-list-route-CZnAfhnF.js"
-Cohesion: 0.08
-Nodes (54): $e(), Ke(), Ve(), a(), a1(), Xe(), pjt(), He() (+46 more)
+### Community 25 - "radio-list-route-xijgO2Hl.js"
+Cohesion: 0.06
+Nodes (76): $e(), Ke(), Ve(), C(), D, F(), G, O() (+68 more)
 
 ### Community 26 - "setQueryData"
-Cohesion: 0.14
-Nodes (15): build(), defaultMutationOptions(), defaultQueryOptions(), fwt(), getMutationDefaults(), getQueriesData(), getQueryData(), getQueryDefaults() (+7 more)
+Cohesion: 0.09
+Nodes (23): build(), defaultMutationOptions(), defaultQueryOptions(), fBe, fLe(), fwt(), getMutationDefaults(), getQueryData() (+15 more)
 
 ### Community 27 - "webgl-backgrounds.js"
-Cohesion: 0.09
-Nodes (48): buildStrandsPalette(), easePower2InOut(), getOptimizedDPR(), handleStateChange(), hexToRgb(), hexToRgbArr(), initAcidSquares(), initAntigravity() (+40 more)
+Cohesion: 0.06
+Nodes (62): buildStrandsPalette(), easePower2InOut(), getOptimizedDPR(), handleStateChange(), hexToRgb(), hexToRgbArr(), initAcidSquares(), initAntigravity() (+54 more)
 
 ### Community 28 - ".copy"
 Cohesion: 0.05
-Nodes (25): cr, Ee(), er, v(), he(), ke, ki(), Lt (+17 more)
+Nodes (23): v(), he(), Ie(), Lt, Ne(), nn(), or, ri() (+15 more)
 
-### Community 29 - "jg"
+### Community 29 - "Kn"
+Cohesion: 0.11
+Nodes (4): fs, Jl, Kn, vl()
+
+### Community 30 - "visualizer-settings-modal-BNTa4ZQ0.js"
 Cohesion: 0.10
-Nodes (29): c2(), eA(), FP(), g2(), iA(), Iw(), l2(), p2() (+21 more)
-
-### Community 30 - "album-artist-detail-route-DmkhEjpB.js"
-Cohesion: 0.06
-Nodes (49): An(), br(), constructor(), cr(), #d(), destroy(), dr(), dt() (+41 more)
+Nodes (21): P, dK(), IXt(), bl(), Ce(), cl(), De, dl() (+13 more)
 
 ### Community 31 - "Ce"
-Cohesion: 0.04
-Nodes (14): Ce, ci, pi(), p(), qn, _s(), n(), sh (+6 more)
+Cohesion: 0.03
+Nodes (15): Ce, fa, gs, $l, parseObject(), qn, rt, sh (+7 more)
 
 ### Community 32 - "feishin-tags-engine.js"
 Cohesion: 0.09
@@ -409,39 +401,39 @@ Nodes (39): bindTracklistEvents(), checkAndInjectTagsMenuItem(), closeTagModals(
 
 ### Community 33 - "song-edit-context-modal-DGh4JdI9.js"
 Cohesion: 0.03
-Nodes (37): jG(), _a(), Be, Co(), Da(), Do(), dt, ea() (+29 more)
+Nodes (30): Be, Da(), dt, ea(), gt, ia(), Ii(), ks (+22 more)
 
-### Community 34 - "oo"
-Cohesion: 0.14
-Nodes (26): Co(), dp(), ev(), fk(), fs(), Gu(), h4(), Hs() (+18 more)
+### Community 34 - "folder-list-route-By-REs_O.js"
+Cohesion: 0.19
+Nodes (18): At(), bt(), Dt(), ie(), jt(), kt(), Mt(), Nt() (+10 more)
 
 ### Community 35 - "visualizer-DY_3zGB_.js"
-Cohesion: 0.08
-Nodes (37): cat(), dL(), e9e(), fG(), fh(), r(), fJ, fK() (+29 more)
+Cohesion: 0.12
+Nodes (24): cat(), fC, fG(), fJ, fK(), Fm, g0e(), zH() (+16 more)
 
-### Community 36 - "x"
-Cohesion: 0.06
-Nodes (66): Bu(), ct(), D(), dt(), gt(), Id(), Kl(), Lf() (+58 more)
+### Community 36 - "uBe"
+Cohesion: 0.05
+Nodes (98): Xe(), ct(), D(), dt(), $e(), eS(), gt(), Hd() (+90 more)
 
 ### Community 37 - "list-config-settings-modal-DuH0evOB.js"
-Cohesion: 0.03
-Nodes (121): p, B, d, P, S, u, Ge(), Je() (+113 more)
+Cohesion: 0.05
+Nodes (62): cut(), Dz(), e8, fAe(), e4(), Je(), vR(), iea (+54 more)
 
 ### Community 38 - "vt"
-Cohesion: 0.03
-Nodes (4): bl, fl, gl, vt
+Cohesion: 0.02
+Nodes (4): eh, jt(), pt(), vt
 
 ### Community 39 - ".toString"
-Cohesion: 0.08
+Cohesion: 0.09
 Nodes (10): u(), fRe(), kpt, m3e(), t6t(), u7t(), Uy, wfe() (+2 more)
 
 ### Community 40 - "i0t"
-Cohesion: 0.04
-Nodes (130): i0t(), _4(), a2(), A4(), $b(), b4(), Bb(), Bf() (+122 more)
+Cohesion: 0.03
+Nodes (164): Tn(), i0t(), _4(), a2(), A4(), AP(), $b(), b2() (+156 more)
 
 ### Community 41 - "e"
-Cohesion: 0.01
-Nodes (355): _9(), a0t(), r(), a$t(), AAe(), aat(), aBe, accessor() (+347 more)
+Cohesion: 0.02
+Nodes (333): a(), _9(), n(), ahe(), r(), aIe(), ait(), alt() (+325 more)
 
 ### Community 42 - "tn"
 Cohesion: 0.04
@@ -449,115 +441,107 @@ Nodes (12): bo, dt(), $e(), fo(), mo(), l(), ms(), po (+4 more)
 
 ### Community 43 - "share-item-context-modal-9-HbWLCc.js"
 Cohesion: 0.04
-Nodes (88): H, We, aL(), aM, aW(), Ax(), Az(), _Be (+80 more)
+Nodes (93): _0(), bCe(), cbt, dRe(), e9(), e9e(), EN, EQ (+85 more)
 
 ### Community 44 - "Yt"
 Cohesion: 0.06
-Nodes (45): __vite__mapDeps(), Yt(), Ae(), at(), be(), e(), r(), ce() (+37 more)
+Nodes (45): __vite__mapDeps(), Yt(), Ae(), at(), be(), e(), r(), Bt() (+37 more)
 
 ### Community 45 - "zb"
-Cohesion: 0.25
-Nodes (15): BR(), Ec(), Ff(), hP(), $k(), Ki(), Ri(), zw() (+7 more)
+Cohesion: 0.09
+Nodes (35): BR(), Dg(), Ec(), f2(), Ff(), Fi(), hP(), $k() (+27 more)
 
-### Community 46 - "Dr"
-Cohesion: 0.07
-Nodes (46): Bw(), f4(), Gd(), hR(), IP(), iS(), p4(), Pb() (+38 more)
-
-### Community 47 - ".error"
+### Community 46 - "Ts"
 Cohesion: 0.06
-Nodes (40): Bft(), clt(), t(), dqe(), e3e(), EK(), fetchQuery(), fZt() (+32 more)
+Nodes (57): E2(), Gd(), hR(), iS(), lu(), Tg(), ui(), Vu() (+49 more)
 
-### Community 48 - "At"
-Cohesion: 0.06
-Nodes (5): At, fe, ht(), setFromCartesianCoords(), setFromVector3()
+### Community 47 - ".getState"
+Cohesion: 0.04
+Nodes (43): aPe(), Bft(), cct, clt(), d3e(), dat(), e3e(), eb() (+35 more)
 
 ### Community 49 - "la"
-Cohesion: 0.02
-Nodes (80): AXt(), b$e, B_t(), bAe(), bBe, btt(), ctt, CXt() (+72 more)
+Cohesion: 0.05
+Nodes (42): bBe, btt(), EH(), ent(), ett, EXt(), ftt, iat() (+34 more)
 
 ### Community 50 - "find"
-Cohesion: 0.07
-Nodes (7): Bm(), canRun(), find(), jMt(), kOe, oea(), rAe
+Cohesion: 0.12
+Nodes (7): Bm(), canRun(), find(), kOe, oea(), rAe, Upt()
 
 ### Community 51 - "oL"
-Cohesion: 0.07
-Nodes (5): kit(), nW(), oL(), oVe, rd()
+Cohesion: 0.06
+Nodes (7): kit(), nW(), oL(), oVe, rd(), rW, sG()
 
 ### Community 52 - "sn"
-Cohesion: 0.05
-Nodes (11): an, cn, dn, fn, hn, ln, on, pn (+3 more)
+Cohesion: 0.04
+Nodes (12): ac, an, cn, dn, fn, hn, ln, on (+4 more)
 
 ### Community 53 - "ws"
-Cohesion: 0.04
-Nodes (62): Aa, bi(), bs, bt, dispose(), ds(), F(), G() (+54 more)
+Cohesion: 0.08
+Nodes (17): bs, dispose(), ge, C(), mt(), sl, _t, ws() (+9 more)
 
 ### Community 54 - ".then"
-Cohesion: 0.09
-Nodes (47): Azt(), bn(), cXe(), e(), n(), czt, dZt, Eht() (+39 more)
+Cohesion: 0.11
+Nodes (38): Azt(), bn(), dZt, Eht(), eyt, ezt, g7(), gjt() (+30 more)
 
 ### Community 55 - "yN"
-Cohesion: 0.06
-Nodes (10): N(), create(), Dm, kNe, #n(), of, onMutationUpdate(), tye() (+2 more)
+Cohesion: 0.05
+Nodes (12): N(), bT, e(), create(), kNe, #n(), of, onMutationUpdate() (+4 more)
 
 ### Community 56 - "Dh"
-Cohesion: 0.08
-Nodes (46): ame(), BEe(), bQ(), Dh(), _Ee(), fat(), GD(), gEe() (+38 more)
+Cohesion: 0.07
+Nodes (52): ame(), BEe(), bQ(), Dh(), _Ee(), eme(), fat(), GD() (+44 more)
 
 ### Community 57 - ".init"
-Cohesion: 0.11
-Nodes (10): bje(), c0(), e9(), EA(), gje(), NA(), oM(), TCe() (+2 more)
+Cohesion: 0.15
+Nodes (4): EA(), gje(), ugt, Zx()
 
 ### Community 58 - "login-route-BIIk57lE.js"
-Cohesion: 0.13
-Nodes (22): Ae(), be(), _e(), fe(), ge(), Ie(), Le(), P (+14 more)
-
-### Community 59 - "constructor"
 Cohesion: 0.06
-Nodes (40): $3t(), addObserver(), applyPatches(), bindMethods(), clearGcTimeout(), constructor(), createDraft(), defineProperty() (+32 more)
+Nodes (49): Ae(), be(), _e(), fe(), ge(), Ie(), Le(), P (+41 more)
+
+### Community 59 - "eEe"
+Cohesion: 0.10
+Nodes (29): applyPatches(), createDraft(), defineProperty(), eEe(), finishDraft(), g1(), gm(), $Ie (+21 more)
 
 ### Community 60 - "yit"
-Cohesion: 0.10
-Nodes (9): i(), iRe(), nJ, i(), sst, wst(), yit(), z9e() (+1 more)
-
-### Community 61 - "initRadar"
 Cohesion: 0.11
-Nodes (14): initEvilEye(), generateNoiseTexture(), initLineWaves(), handleMouseLeave(), handleMouseMove(), hexToVec3(), update(), initLiquidChrome() (+6 more)
+Nodes (4): tct(), wst(), xct, yit()
 
-### Community 62 - "Gs"
-Cohesion: 0.22
-Nodes (22): bA(), $e(), gs(), _l(), yA(), b4(), Fo(), g4() (+14 more)
+### Community 62 - "ey"
+Cohesion: 0.14
+Nodes (17): _A(), Lg(), wp(), XR(), Cn(), cv(), E4(), ey() (+9 more)
 
 ### Community 63 - "dct"
-Cohesion: 0.27
-Nodes (5): dct, hye, setEventListener(), setFocused(), yye
+Cohesion: 0.09
+Nodes (20): addObserver(), clearGcTimeout(), dct, destroy(), hasListeners(), hye, iy, onSubscribe() (+12 more)
 
 ### Community 64 - "U"
 Cohesion: 0.05
-Nodes (17): ai(), di(), fi(), gi(), hi(), ii(), li(), mi() (+9 more)
+Nodes (15): ai(), ci(), di(), gi(), hi(), ii(), li(), mi() (+7 more)
 
 ### Community 65 - "Y"
-Cohesion: 0.11
-Nodes (5): getCurrentTime(), isPlaying(), isSeeking(), setTime(), Y
+Cohesion: 0.08
+Nodes (11): getCurrentTime(), getMediaElement(), isPlaying(), isSeeking(), pause(), setPlaybackRate(), setTime(), setVolume() (+3 more)
 
 ### Community 66 - "aSe"
 Cohesion: 0.17
 Nodes (12): aSe(), c1t(), e1t(), f1t(), Gx(), l1t(), o1t(), ose() (+4 more)
 
 ### Community 69 - "W"
-Cohesion: 0.09
-Nodes (8): Ds(), it, on, or, St, ui(), un, W
+Cohesion: 0.07
+Nodes (9): Ds(), Fs(), is, it, on, rr, St, un (+1 more)
 
 ### Community 70 - "butterchurn-C7sAlk08.js"
 Cohesion: 0.08
 Nodes (23): Be(), Ce(), ci(), constructor(), createBorderShader(), drawCustomShape(), drawCustomShapeInstance(), dt (+15 more)
 
 ### Community 71 - "._parse"
-Cohesion: 0.14
-Nodes (8): cEe(), mT(), rf, o(), V9(), vT, y1(), yT
+Cohesion: 0.12
+Nodes (7): mT(), V9(), vT, y1(), yT, Zp, Zv
 
 ### Community 72 - "K"
-Cohesion: 0.07
-Nodes (15): be(), br, gt, Ie(), K, kr, Ne(), nn() (+7 more)
+Cohesion: 0.08
+Nodes (12): be(), br, gt, K, kr, nr, rn, l() (+4 more)
 
 ### Community 73 - "Ge"
 Cohesion: 0.09
@@ -576,100 +560,92 @@ Cohesion: 0.09
 Nodes (5): ft(), Lt, pi, Xe(), xi
 
 ### Community 77 - "search"
-Cohesion: 0.06
-Nodes (39): add(), _bubbleUp(), condition(), _coversAllTokens(), _createObjectRecord(), _createStringRecord(), E3t(), extractSorted() (+31 more)
+Cohesion: 0.07
+Nodes (35): add(), _bubbleUp(), condition(), _coversAllTokens(), _createObjectRecord(), _createStringRecord(), E3t(), extractSorted() (+27 more)
 
-### Community 78 - "index-DtVGTb_R.js"
-Cohesion: 0.15
-Nodes (9): F, I, De(), $e, Ie(), Le(), Ne, ze (+1 more)
+### Community 78 - "X"
+Cohesion: 0.37
+Nodes (18): X(), al(), il(), J(), je(), K(), ll(), nl() (+10 more)
 
 ### Community 79 - "ks"
-Cohesion: 0.09
-Nodes (4): ci(), ge(), ks, me()
-
-### Community 80 - "yo"
-Cohesion: 0.09
-Nodes (5): jo, qo, wo, xo, yo
+Cohesion: 0.10
+Nodes (3): ge(), ks, me()
 
 ### Community 81 - "playerbar-waveform-RI7r7IxC.js"
-Cohesion: 0.09
-Nodes (14): g9(), GJ(), constructor(), destroy(), et, getSrc(), _init(), K (+6 more)
+Cohesion: 0.07
+Nodes (20): g9(), gf, GJ(), at(), constructor(), destroy(), Dt(), et (+12 more)
 
-### Community 82 - "ode"
-Cohesion: 0.18
-Nodes (12): ant(), fde(), fV(), j3(), lJ(), lqe(), Mde(), ode() (+4 more)
+### Community 82 - "F"
+Cohesion: 0.21
+Nodes (5): F(), d(), n(), r(), u()
 
 ### Community 83 - "eWe"
-Cohesion: 0.08
-Nodes (10): aWe(), e(), e(), eWe(), a(), Py(), rWe(), tWe() (+2 more)
+Cohesion: 0.11
+Nodes (9): aWe(), e(), eWe(), a(), tWe(), e(), v$e, xge() (+1 more)
 
 ### Community 84 - "q"
 Cohesion: 0.09
 Nodes (8): As(), en, p(), gr, q, sn, Vr(), ze
 
 ### Community 85 - "kot"
-Cohesion: 0.07
-Nodes (10): $6(), c3t(), cW(), kot, n1e(), o1e, qVe, rot() (+2 more)
+Cohesion: 0.08
+Nodes (9): $6(), c3t(), cW(), jI(), kot, Ms(), n1e(), Tz() (+1 more)
 
-### Community 86 - "M1"
+### Community 86 - "Au"
 Cohesion: 0.07
-Nodes (80): a$e, Au(), b0t, c7t(), ce(), de(), _e(), fe() (+72 more)
+Nodes (34): a$e, Au(), ed(), flt(), i(), GQ(), gst(), l() (+26 more)
 
 ### Community 87 - "Lc"
-Cohesion: 0.09
+Cohesion: 0.10
 Nodes (3): getInput(), getOutput(), Lc
 
-### Community 88 - "F"
-Cohesion: 0.11
-Nodes (27): B(), A(), J(), S0(), F(), d(), n(), p() (+19 more)
+### Community 88 - "S0"
+Cohesion: 0.26
+Nodes (17): B(), A(), B, q, J(), S0(), p(), w() (+9 more)
 
-### Community 89 - "Cn"
-Cohesion: 0.06
-Nodes (57): AP(), b2(), Bd(), Ci(), Cn(), EP(), $f(), f2() (+49 more)
+### Community 89 - "wo"
+Cohesion: 0.20
+Nodes (12): Co(), Do(), Fo(), ko(), Lr(), Mo(), Po(), _r() (+4 more)
 
 ### Community 92 - "feishin-personal-os.js"
 Cohesion: 0.12
-Nodes (28): applyBackground(), applyShader(), cycleBgNow(), ensureBackgroundContainer(), ensureShaderContainer(), getNextBgUrl(), initEngine(), initFullScreenFreeSpaceDismiss() (+20 more)
+Nodes (29): applyBackground(), applyShader(), cycleBgNow(), ensureBackgroundContainer(), ensureShaderContainer(), getNextBgUrl(), initEngine(), initFullScreenFreeSpaceDismiss() (+21 more)
 
-### Community 94 - "lt"
-Cohesion: 0.10
-Nodes (7): at(), Dt(), lt(), nt(), rt(), st(), _t()
+### Community 93 - "wo"
+Cohesion: 0.18
+Nodes (3): jo, wo, xo
 
-### Community 95 - "jr"
-Cohesion: 0.07
-Nodes (56): _2(), aR(), Pe(), Cw(), eS(), gg(), gP(), In() (+48 more)
-
-### Community 96 - "nct"
-Cohesion: 0.21
-Nodes (5): det, Fp(), nct, tct(), xct
+### Community 95 - "be"
+Cohesion: 0.06
+Nodes (59): Ge(), ne(), Pe(), _2(), aR(), Pe(), Cw(), gP() (+51 more)
 
 ### Community 97 - "V"
-Cohesion: 0.08
-Nodes (4): De(), ji(), qi(), V
+Cohesion: 0.07
+Nodes (6): cr, De(), Ee(), ki(), qi(), V
 
 ### Community 98 - "Gc"
-Cohesion: 0.08
-Nodes (29): _7e(), age(), bqe(), n(), e0, e7e(), f8e, Gc (+21 more)
+Cohesion: 0.15
+Nodes (17): _7e(), age(), b7e(), e0, e7e(), f8e, Gc, i9() (+9 more)
 
 ### Community 99 - ".fetch"
-Cohesion: 0.13
-Nodes (6): fetchNextPage(), fetchOptimistic(), fetchPreviousPage(), Jrt, tL(), Tp()
+Cohesion: 0.14
+Nodes (5): fetchNextPage(), fetchPreviousPage(), Jrt, tL(), Tp()
 
 ### Community 100 - "jc"
-Cohesion: 0.04
-Nodes (8): bind(), ct(), es(), getValue(), jc, ns(), qc, Mt()
+Cohesion: 0.03
+Nodes (10): Aa, bt, ct(), es(), jc, li(), ns(), qc (+2 more)
 
 ### Community 102 - "fa"
-Cohesion: 0.15
-Nodes (6): CUe(), fa(), PUe(), sL(), wL, Zp
+Cohesion: 0.14
+Nodes (7): CUe(), fa(), PUe(), rf, sL(), o(), wL
 
 ### Community 103 - ".lt"
-Cohesion: 0.02
-Nodes (124): _0(), a(), Aze, b3, bhe(), c3, Cfe(), cme() (+116 more)
+Cohesion: 0.03
+Nodes (102): Aze, b3, b9(), B_t(), bAe(), bfe(), bhe(), BSe() (+94 more)
 
 ### Community 104 - "pt"
 Cohesion: 0.08
-Nodes (9): bi(), _i(), pn, pt, Se(), Si(), Ti(), vi() (+1 more)
+Nodes (10): bi(), _i(), pn, pt, Se(), Si(), vi(), xn (+2 more)
 
 ### Community 105 - "tn"
 Cohesion: 0.15
@@ -683,37 +659,45 @@ Nodes (4): Gs(), Hs(), qs(), Xs()
 Cohesion: 0.18
 Nodes (21): ensureSidebarAnalyticsItem(), fetchAnalyticsData(), formatDuration(), formatPlayTime(), getAnalyticsMountContainer(), getCoverUrl(), getCurrentPlayingSong(), getStatsForTimeframe() (+13 more)
 
-### Community 110 - ".constructor"
-Cohesion: 0.23
-Nodes (7): F(), getMediaElement(), R(), setPlaybackRate(), U(), ut(), Wt()
+### Community 110 - ".initDrag"
+Cohesion: 0.39
+Nodes (5): F(), R(), U(), ut(), Wt()
 
 ### Community 111 - "extra-BHam7ubk.js"
 Cohesion: 0.33
 Nodes (3): c, d(), q
 
 ### Community 112 - "ar"
-Cohesion: 0.17
-Nodes (3): ar, dr(), pr()
+Cohesion: 0.08
+Nodes (8): ar, dr(), kt(), mr, Ot, pr(), Ut(), yr
 
-### Community 113 - ".update"
-Cohesion: 0.13
-Nodes (5): cs, Fs(), is, rr, Ys()
+### Community 113 - "ke"
+Cohesion: 0.09
+Nodes (8): cs, er, ji(), ke, ue(), we(), xe(), Ys()
 
-### Community 115 - "xe"
-Cohesion: 0.26
-Nodes (22): Ee(), He(), je(), E(), ke(), f(), Te(), Ve() (+14 more)
+### Community 115 - "He"
+Cohesion: 0.20
+Nodes (23): De(), Ee(), He(), Ie(), je(), E(), ke(), Le() (+15 more)
+
+### Community 117 - ".catch"
+Cohesion: 0.09
+Nodes (15): cancel(), cancelQueries(), Egt, fetchInfiniteQuery(), hit(), mount(), prefetchInfiniteQuery(), prefetchQuery() (+7 more)
 
 ### Community 119 - "iW"
 Cohesion: 0.11
-Nodes (5): iVe, iW, lVe, oT(), pot()
+Nodes (6): iVe, iW, lVe, oT(), pot(), ys()
 
 ### Community 120 - ".update"
-Cohesion: 0.10
-Nodes (10): _1e(), bct, dlt, G6(), gct(), h1e(), Ox(), rit() (+2 more)
+Cohesion: 0.15
+Nodes (7): _1e(), G6(), Ox(), rit(), sct, U6(), vct()
 
 ### Community 121 - "vo"
-Cohesion: 0.11
-Nodes (5): bge(), n(), iht(), request(), vo
+Cohesion: 0.12
+Nodes (3): n(), iht(), vo
+
+### Community 122 - "sJ"
+Cohesion: 0.14
+Nodes (4): dL(), oqe(), rWe(), sJ()
 
 ### Community 123 - "kt"
 Cohesion: 0.15
@@ -723,33 +707,37 @@ Nodes (3): bi, Ei, kt
 Cohesion: 0.21
 Nodes (15): jt(), A(), b(), c(), d(), f(), g(), h() (+7 more)
 
-### Community 126 - ".endsWith"
-Cohesion: 0.06
-Nodes (31): a0e, Aot(), c0e, eL(), i1(), iue(), kAe(), l0e (+23 more)
+### Community 126 - "my"
+Cohesion: 0.13
+Nodes (15): a0e, c0e, i1(), l0e, my(), n0e, ny(), o0e (+7 more)
 
-### Community 128 - "mr"
-Cohesion: 0.15
-Nodes (4): kt(), mr, Ut(), yr
+### Community 128 - ".getValue"
+Cohesion: 0.36
+Nodes (3): fQ(), rot(), vot
 
 ### Community 129 - "audioMotion-analyzer-BdcHGKNF.js"
 Cohesion: 0.13
 Nodes (13): ai, Bt, Dt, ei, ii, It(), Jt, ni (+5 more)
 
-### Community 131 - "x9t"
-Cohesion: 0.29
-Nodes (6): _9t, A9t(), jm(), qAe, w9t(), x9t()
+### Community 131 - "Bu"
+Cohesion: 0.25
+Nodes (9): Bu(), Ek(), gg(), Gw(), rp(), vk(), Yl(), eS() (+1 more)
 
-### Community 133 - "iWe"
-Cohesion: 0.12
-Nodes (3): iWe(), n(), zWe
+### Community 134 - ".remove"
+Cohesion: 0.08
+Nodes (19): a$t(), AAe(), c7(), cBe, fWe(), gWe(), H0(), e() (+11 more)
 
 ### Community 135 - "j"
 Cohesion: 0.24
 Nodes (3): j, vi, i()
 
+### Community 136 - "base-94pAQ_Bw.js"
+Cohesion: 0.33
+Nodes (3): c, d(), u
+
 ### Community 137 - "Su"
-Cohesion: 0.13
-Nodes (7): gT, r(), n(), r(), Su, u0t(), vL()
+Cohesion: 0.16
+Nodes (5): r(), n(), r(), Su, vL()
 
 ### Community 139 - "dkt"
 Cohesion: 0.15
@@ -771,33 +759,33 @@ Nodes (8): ct(), ht(), jt(), N(), l(), r(), u(), play()
 Cohesion: 0.29
 Nodes (7): c5t(), i5t(), l5t(), o5t(), r5t(), s5t(), u5t()
 
-### Community 147 - "g5t"
-Cohesion: 0.29
-Nodes (7): d5t(), f5t(), g5t(), h5t(), m5t(), p5t(), y5t()
+### Community 147 - "N0"
+Cohesion: 0.33
+Nodes (6): mWe(), N0(), o9e, i(), pWe(), e()
 
 ### Community 149 - "qh"
 Cohesion: 0.29
-Nodes (3): put(), qh(), sje
+Nodes (4): put(), qh(), sje, zD()
 
 ### Community 150 - "c"
+Cohesion: 0.02
+Nodes (217): akt(), aXe(), bit(), bjt(), bnt(), bpt, bue, bwt() (+209 more)
+
+### Community 152 - "setOptions"
 Cohesion: 0.03
-Nodes (162): att, aXe(), b9t(), bjt(), bnt(), bOe, BSe(), bue (+154 more)
+Nodes (65): _9t, A9t(), B0e(), c1(), clear(), continue(), cTe(), DTe() (+57 more)
 
-### Community 152 - ".remove"
-Cohesion: 0.03
-Nodes (71): c1(), clear(), continue(), cTe(), DTe(), Dy(), ensureInfiniteQueryData(), ensureQueryData() (+63 more)
+### Community 154 - "ja"
+Cohesion: 0.14
+Nodes (14): fh(), jat(), Ks(), nat(), vXt(), al(), _a(), Ba() (+6 more)
 
-### Community 156 - "Xt"
-Cohesion: 0.16
-Nodes (6): it(), ot(), setVolume(), V(), Xt(), Z
+### Community 156 - "Z"
+Cohesion: 0.19
+Nodes (3): it(), ot(), Z
 
-### Community 157 - "g8"
-Cohesion: 0.07
-Nodes (22): c, d(), u, $, ee, g8(), Lr(), c (+14 more)
-
-### Community 158 - "dge"
-Cohesion: 0.50
-Nodes (3): dge(), a(), hqe()
+### Community 157 - "index-DtVGTb_R.js"
+Cohesion: 0.08
+Nodes (23): F, I, g8(), Lr(), $e, Ne, __vite__mapDeps(), xe() (+15 more)
 
 ### Community 159 - "Fs"
 Cohesion: 0.27
@@ -808,32 +796,28 @@ Cohesion: 0.42
 Nodes (7): attachTrackPageDeleteOption(), executeDelete(), initRealtimeSync(), connect(), openConfirmModal(), purgeSongFromUI(), showGlassToast()
 
 ### Community 165 - "Oo"
-Cohesion: 0.20
-Nodes (11): ltt(), yXt(), Bo(), jo(), ko(), Lo(), Lr(), No() (+3 more)
+Cohesion: 0.29
+Nodes (8): ltt(), yXt(), Bo(), jo(), Lo(), No(), _o(), Oo()
 
-### Community 166 - "Cde"
-Cohesion: 0.33
-Nodes (6): Cde(), GU(), jPe(), pN(), uN(), YU()
+### Community 166 - "md1-BD9OkXLF.js"
+Cohesion: 0.40
+Nodes (4): c, d(), g, v()
 
 ### Community 172 - "vercel.json"
 Cohesion: 0.20
 Nodes (9): buildCommand, cleanUrls, framework, headers, installCommand, outputDirectory, rewrites, $schema (+1 more)
 
-### Community 173 - "fje"
-Cohesion: 0.27
-Nodes (3): eKe(), fje, pje()
+### Community 173 - ".read"
+Cohesion: 0.26
+Nodes (3): f9e(), fje, pje()
 
-### Community 174 - "l"
-Cohesion: 0.03
-Nodes (99): Aye, d(), f(), h(), m(), Bc(), bfe(), bPe() (+91 more)
+### Community 174 - ".forEach"
+Cohesion: 0.01
+Nodes (219): a0t(), r(), aBe, e(), accessor(), i(), aft, aKe() (+211 more)
 
-### Community 176 - ".removeAllListeners"
-Cohesion: 0.25
-Nodes (7): brt, Frt, gRt(), krt(), l0(), Vrt(), W0t()
-
-### Community 177 - "an"
-Cohesion: 0.67
-Nodes (3): an(), en(), tn()
+### Community 177 - "Ho"
+Cohesion: 0.29
+Nodes (7): an(), en(), Ho(), qo(), tn(), Yo(), Zo()
 
 ### Community 178 - "🎵 Feishin — macOS Native Client (Web Edition)"
 Cohesion: 0.33
@@ -847,77 +831,61 @@ Nodes (10): emitEngineEvent(), handleEngineApi(), handleSubsonicEndpoint(), hook
 Cohesion: 0.60
 Nodes (5): initTrayBridge(), broadcastState(), getCoverUrl(), getPlayerStore(), handleAction()
 
-### Community 190 - "pge"
+### Community 190 - "nJ"
 Cohesion: 0.40
-Nodes (5): getUri(), i9e(), e(), pge(), r9e()
+Nodes (4): nJ, i(), z9e(), n()
 
 ### Community 191 - "p2t"
 Cohesion: 0.40
 Nodes (4): f2t(), g2t(), h2t(), p2t()
 
-### Community 193 - "qze"
+### Community 193 - "Preview-CHKHEDLD.js"
 Cohesion: 0.40
-Nodes (3): qze(), e(), n()
+Nodes (3): A, q(), R
 
-### Community 194 - "xbt"
-Cohesion: 0.29
-Nodes (7): $8t(), a8t(), e8t(), n8t(), r8t(), t8t(), xbt
-
-### Community 197 - "$U"
-Cohesion: 0.14
-Nodes (11): getOptimisticResult(), getQueryCache(), IK(), jct(), lst(), nlt, oct, p1e() (+3 more)
-
-### Community 199 - "Lpt"
-Cohesion: 0.50
-Nodes (4): B0e(), f0e(), Lpt(), U0e()
+### Community 194 - "iAe"
+Cohesion: 0.25
+Nodes (8): $8t(), a8t(), e8t(), iAe(), n8t(), r8t(), t8t(), xbt
 
 ### Community 200 - "at"
-Cohesion: 0.04
-Nodes (82): aRe(), at, bKe(), bRe(), C3e(), cKe(), cPe(), cRe() (+74 more)
+Cohesion: 0.05
+Nodes (65): afe(), at, C3e(), Cde(), cme(), cPe(), dc(), dfe() (+57 more)
 
-### Community 201 - "tb"
-Cohesion: 0.09
-Nodes (8): cJ(), t(), glt(), i1e(), mct, qlt, tb, uct
+### Community 201 - "ki"
+Cohesion: 0.05
+Nodes (29): aRe(), bct, bRe(), cVe, D6(), dlt, eit(), est (+21 more)
 
 ### Community 202 - "Hft"
 Cohesion: 0.50
 Nodes (4): fFt(), Hft(), pFt(), yr
 
 ### Community 203 - "a1t"
-Cohesion: 0.50
-Nodes (4): a1t(), n(), n1t(), nSe()
+Cohesion: 0.67
+Nodes (3): a1t(), n1t(), nSe()
 
 ### Community 204 - "fr"
-Cohesion: 0.50
-Nodes (4): fr, wr(), "src/taglib/load-audio-data.ts"(), "src/taglib/save-reconstruct.ts"()
+Cohesion: 0.40
+Nodes (5): fr, mXt(), wr(), "src/taglib/load-audio-data.ts"(), "src/taglib/save-reconstruct.ts"()
 
 ### Community 206 - "_ye"
 Cohesion: 0.50
 Nodes (3): _ye, a(), e()
 
 ### Community 216 - "q1"
-Cohesion: 0.12
-Nodes (15): Che, jhe(), kge(), q1(), a(), q9e(), i(), qhe() (+7 more)
+Cohesion: 0.25
+Nodes (8): Che, jhe(), kge(), q1(), qhe(), The, vV(), xhe
 
 ### Community 222 - ".toLowerCase"
-Cohesion: 0.05
-Nodes (31): a7e(), bCe(), ege, c(), EH(), eNe, gkt(), gXt() (+23 more)
+Cohesion: 0.03
+Nodes (46): a7e(), b$e, bje(), bqe(), n(), cEe(), dw(), ege (+38 more)
 
-### Community 224 - "D0"
-Cohesion: 0.40
-Nodes (4): D0, kXe(), xE(), a()
-
-### Community 244 - "q6t"
+### Community 227 - "bi"
 Cohesion: 0.50
-Nodes (4): K6t(), q6t(), X6t(), Z6t()
+Nodes (4): bi(), _i(), ki(), nt()
 
-### Community 247 - "uAe"
-Cohesion: 0.50
-Nodes (4): E9t(), g9t(), h9t(), uAe()
-
-### Community 252 - "Bzt"
-Cohesion: 0.29
-Nodes (7): bpt, Bzt(), mz(), q$e, rLe, T1(), w8()
+### Community 230 - "Jh"
+Cohesion: 0.38
+Nodes (6): fme(), hG, Jh, _me, o9(), yat()
 
 ### Community 273 - "k1t"
 Cohesion: 0.50
@@ -930,17 +898,17 @@ Nodes (4): Jft(), n(), Zft(), e()
 ## Knowledge Gaps
 - **574 isolated node(s):** `I`, `F`, `B`, `q`, `ee` (+569 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1993 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **72 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **65 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `$_` connect `$_` to `Fs`, `folder-list-route-By-REs_O.js`, `Eu`, `m`, `e`, `o`, `mCe`, `item-detail-list-CjYNqcsP.js`, `kt`, `t`, `album-detail-route-JOof9fgc.js`, `sidebar-BLJHaOap.js`, `playlist-detail-song-list-route-CZnAfhnF.js`, `setQueryData`, `album-artist-detail-route-DmkhEjpB.js`, `song-edit-context-modal-DGh4JdI9.js`, `visualizer-DY_3zGB_.js`, `list-config-settings-modal-DuH0evOB.js`, `.toString`, `i0t`, `e`, `share-item-context-modal-9-HbWLCc.js`, `Yt`, `.error`, `la`, `find`, `oL`, `.then`, `yN`, `Dh`, `.init`, `login-route-BIIk57lE.js`, `constructor`, `yit`, `dct`, `aSe`, `Qy`, `._parse`, `K1`, `search`, `index-DtVGTb_R.js`, `playerbar-waveform-RI7r7IxC.js`, `ode`, `eWe`, `kot`, `M1`, `F`, `mW`, `nct`, `Gc`, `.fetch`, `fa`, `.lt`, `extra-BHam7ubk.js`, `hit`, `iW`, `.update`, `vo`, `sJ`, `xL`, `.endsWith`, `.resolve`, `x9t`, `wJ`, `iWe`, `lct`, `Su`, `dkt`, `a5t`, `bT`, `o5t`, `g5t`, `qh`, `c`, `hJ`, `.remove`, `$je`, `g8`, `dge`, `lze`, `cje`, `Oo`, `Cde`, `N9e`, `fje`, `l`, `qje`, `.removeAllListeners`, `l`, `Gy`, `tBe`, `v9e`, `pge`, `p2t`, `ije`, `qze`, `xbt`, `Facebook-BmLdYHKo.js`, `$U`, `Lpt`, `at`, `tb`, `Hft`, `a1t`, `fr`, `nje`, `_ye`, `Streamable-CFSeGlWP.js`, `Wistia-B8vk55w7.js`, `gze`, `Zv`, `g9e`, `l9e`, `r`, `q1`, `a`, `zje`, `G1t`, `.toLowerCase`, `iye`, `D0`, `lye`, `nye`, `yat`, `q6t`, `uAe`, `Bzt`, `v1`, `k1t`, `Zft`?**
-  _High betweenness centrality (0.587) - this node is a cross-community bridge._
-- **Why does `_` connect `_` to `U`, `V`, `mr`, `W`, `K`, `pt`, `le`, `tn`, `.z`, `ks`, `ar`, `.update`, `q`, `webgl-backgrounds.js`, `.copy`?**
+- **Why does `$_` connect `$_` to `Fs`, `G`, `.endsWith`, `s`, `lyrics-settings-modal-BLzimO8L.js`, `o`, `mCe`, `item-detail-list-CjYNqcsP.js`, `playlist-detail-song-list-route-CZnAfhnF.js`, `item-list-pagination-RZhIH_iF.js`, `_T`, `album-artist-detail-route-DmkhEjpB.js`, `it`, `radio-list-route-xijgO2Hl.js`, `setQueryData`, `visualizer-settings-modal-BNTa4ZQ0.js`, `song-edit-context-modal-DGh4JdI9.js`, `folder-list-route-By-REs_O.js`, `visualizer-DY_3zGB_.js`, `uBe`, `list-config-settings-modal-DuH0evOB.js`, `.toString`, `i0t`, `e`, `share-item-context-modal-9-HbWLCc.js`, `Yt`, `.getState`, `la`, `find`, `oL`, `.then`, `yN`, `Dh`, `.init`, `login-route-BIIk57lE.js`, `eEe`, `yit`, `dct`, `aSe`, `Qy`, `._parse`, `K1`, `search`, `playerbar-waveform-RI7r7IxC.js`, `eWe`, `kot`, `Au`, `S0`, `nct`, `Gc`, `.fetch`, `fa`, `.lt`, `extra-BHam7ubk.js`, `.catch`, `iW`, `.update`, `vo`, `sJ`, `xL`, `my`, `.resolve`, `.getValue`, `wJ`, `iWe`, `.remove`, `base-94pAQ_Bw.js`, `Su`, `dkt`, `a5t`, `o1e`, `o5t`, `N0`, `qh`, `c`, `hJ`, `setOptions`, `$je`, `ja`, `index-DtVGTb_R.js`, `dge`, `lze`, `cje`, `Oo`, `md1-BD9OkXLF.js`, `N9e`, `.read`, `.forEach`, `qje`, `cJ`, `l`, `Gy`, `tBe`, `v9e`, `nJ`, `p2t`, `ije`, `Preview-CHKHEDLD.js`, `iAe`, `Mixcloud-C1g7A36t.js`, `SoundCloud-2x6IUpl_.js`, `$`, `at`, `ki`, `Hft`, `a1t`, `fr`, `nje`, `_ye`, `Streamable-CFSeGlWP.js`, `g3e`, `gT`, `lje`, `oze`, `EI`, `q1`, `G1t`, `.toLowerCase`, `iye`, `lye`, `nye`, `Jh`, `v1`, `k1t`, `Zft`?**
+  _High betweenness centrality (0.590) - this node is a cross-community bridge._
+- **Why does `_` connect `_` to `U`, `V`, `W`, `K`, `pt`, `le`, `tn`, `.z`, `ks`, `ar`, `ke`, `q`, `webgl-backgrounds.js`, `.copy`?**
   _High betweenness centrality (0.100) - this node is a cross-community bridge._
-- **Why does `kn()` connect `share-item-context-modal-9-HbWLCc.js` to `Fs`, `list-config-settings-modal-DuH0evOB.js`, `.lt`, `at`, `item-detail-list-CjYNqcsP.js`, `Ts`, `kt`, `t`, `_`, `album-artist-detail-route-DmkhEjpB.js`?**
-  _High betweenness centrality (0.085) - this node is a cross-community bridge._
+- **Why does `kn()` connect `share-item-context-modal-9-HbWLCc.js` to `Fs`, `list-config-settings-modal-DuH0evOB.js`, `lyrics-settings-modal-BLzimO8L.js`, `.lt`, `pt`, `d2`, `playlist-detail-song-list-route-CZnAfhnF.js`, `Ts`, `.forEach`, `_T`, `album-artist-detail-route-DmkhEjpB.js`, `c`, `_`, `radio-list-route-xijgO2Hl.js`, `login-route-BIIk57lE.js`?**
+  _High betweenness centrality (0.086) - this node is a cross-community bridge._
 - **Are the 151 inferred relationships involving `$_` (e.g. with `_0e()` and `_7e()`) actually correct?**
   _`$_` has 151 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 73 inferred relationships involving `c()` (e.g. with `aEe` and `f()`) actually correct?**

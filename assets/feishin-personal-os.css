@@ -458,6 +458,7 @@ div, span, p, a, h1, h2, h3, h4, h5, h6 {
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
+    cursor: pointer !important;
 }
 
 .fs-playerbar-module-container {
