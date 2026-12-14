@@ -280,10 +280,10 @@ if (typeof window !== 'undefined') {
   const FLAT_SHADERS = SHADER_CATALOG.flatMap(c => c.items);
 
   // 2. State & Preferences
-  let activeBackground = localStorage.getItem('feishin_active_shader') || 'plasmawave';
+  let activeBackground = localStorage.getItem('feishin_active_shader') || 'galaxybits';
   let activeShader = activeBackground;
-  let isRotative = localStorage.getItem('feishin_shader_rotative') === 'true';
-  let rotativeSeconds = parseInt(localStorage.getItem('feishin_shader_rotative_sec') || '25', 10);
+  let isRotative = localStorage.getItem('feishin_shader_rotative') !== 'false';
+  let rotativeSeconds = parseInt(localStorage.getItem('feishin_shader_rotative_sec') || '3', 10);
   let isEcoMode = localStorage.getItem('feishin_shader_eco') === 'true';
   let glassBlur = parseInt(localStorage.getItem('personal_os_glass_blur') || '28', 10);
   let shaderDim = parseInt(localStorage.getItem('personal_os_shader_dim') || '25', 10);
