@@ -458,10 +458,14 @@ if (typeof window !== 'undefined') {
 
       const sh = SHADER_TYPES[galaxyBitsIndex % SHADER_TYPES.length];
       galaxyBitsIndex = (galaxyBitsIndex + 1) % SHADER_TYPES.length;
-      if (typeof window.setWebGLBackground === 'function') {
-        window.setWebGLBackground(sh);
-      } else if (typeof window.renderWebGLBackground === 'function') {
-        window.renderWebGLBackground(sh);
+      try {
+        if (typeof window.setWebGLBackground === 'function') {
+          window.setWebGLBackground(sh);
+        } else if (typeof window.renderWebGLBackground === 'function') {
+          window.renderWebGLBackground(sh);
+        }
+      } catch (err) {
+        console.warn('WebGL shader render skipped:', err);
       }
       updatePillLabel(`✨ Shaders Rotativo (${sh})`);
       updateModalUI();
@@ -1346,8 +1350,8 @@ if (typeof window !== 'undefined') {
     // Loop checking until setWebGLBackground is available
     const checkInit = () => {
       if (typeof window.setWebGLBackground === 'function' || typeof window.renderWebGLBackground === 'function') {
-        if (!isEcoMode) applyBackground(activeBackground);
         if (isRotative) startRotative();
+        if (!isEcoMode) applyBackground(activeBackground);
       } else {
         setTimeout(checkInit, 100);
       }
