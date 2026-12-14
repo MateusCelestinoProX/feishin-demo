@@ -287,11 +287,26 @@ if (typeof window !== 'undefined') {
   let isEcoMode = localStorage.getItem('feishin_shader_eco') === 'true';
   let glassBlur = parseInt(localStorage.getItem('personal_os_glass_blur') || '28', 10);
   let shaderDim = parseInt(localStorage.getItem('personal_os_shader_dim') || '25', 10);
+  function shuffleShaderOrder(items, avoidFirst) {
+    const arr = [...items];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    if (avoidFirst && arr.length > 1 && arr[0] === avoidFirst) {
+      const swapIdx = 1 + Math.floor(Math.random() * (arr.length - 1));
+      [arr[0], arr[swapIdx]] = [arr[swapIdx], arr[0]];
+    }
+    return arr;
+  }
+
   let rotativeTimer = null;
   let currentBgIndex = 0;
   let currentVideoIdx = 0;
   let isVideoLoopRunning = false;
+  let galaxyBitsQueue = shuffleShaderOrder(SHADER_TYPES);
   let galaxyBitsIndex = 0;
+  let lastGalaxyBitsShader = null;
   let currentEffectiveTarget = activeBackground;
   let currentRotativeIdx = 0;
 
@@ -456,8 +471,13 @@ if (typeof window !== 'undefined') {
       if (layer2) layer2.style.display = 'none';
       if (webglContainer) webglContainer.style.display = 'block';
 
-      const sh = SHADER_TYPES[galaxyBitsIndex % SHADER_TYPES.length];
-      galaxyBitsIndex = (galaxyBitsIndex + 1) % SHADER_TYPES.length;
+      const sh = galaxyBitsQueue[galaxyBitsIndex] || SHADER_TYPES[0];
+      lastGalaxyBitsShader = sh;
+      galaxyBitsIndex += 1;
+      if (galaxyBitsIndex >= galaxyBitsQueue.length) {
+        galaxyBitsQueue = shuffleShaderOrder(SHADER_TYPES, lastGalaxyBitsShader);
+        galaxyBitsIndex = 0;
+      }
       try {
         if (typeof window.setWebGLBackground === 'function') {
           window.setWebGLBackground(sh);

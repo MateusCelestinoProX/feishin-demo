@@ -336,9 +336,9 @@
     "semantic_hash": ""
   },
   "assets/feishin-personal-os.js": {
-    "mtime": 1797210922.0507045,
-    "seen": 1797210947.188829,
-    "ast_hash": "04695f00dbbec9131882d1bcce66274c",
+    "mtime": 1797257662.4416595,
+    "seen": 1797268149.643213,
+    "ast_hash": "0d02ff9bef07938cdc54c40bebb58520",
     "semantic_hash": ""
   },
   "assets/feishin-recently-added.js": {
@@ -864,9 +864,9 @@
     "semantic_hash": ""
   },
   "assets/webgl-backgrounds.js": {
-    "mtime": 1797210890.8392177,
-    "seen": 1797210947.18891,
-    "ast_hash": "751bf06eccb912b9f06efabac02a03fe",
+    "mtime": 1797266476.7763376,
+    "seen": 1797268149.643369,
+    "ast_hash": "47a4e3b73090d208b061f1fa1d1adc6f",
     "semantic_hash": ""
   },
   "media/demo_catalog.json": {
@@ -894,9 +894,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1797210891.0534418,
-    "seen": 1797210947.188916,
-    "ast_hash": "6a77d384005c080c25baaf7460159c5d",
+    "mtime": 1797257658.9605236,
+    "seen": 1797268149.643378,
+    "ast_hash": "bbc6abe4c13e1544eea5418728566cae",
     "semantic_hash": ""
   },
   "tray-panel.html": {
