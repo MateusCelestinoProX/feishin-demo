@@ -996,13 +996,28 @@
     if (window.__feishinContextMenuObserver) {
       try { window.__feishinContextMenuObserver.disconnect(); } catch (e) {}
     }
-    const observer = new MutationObserver(() => {
-      const activeMenus = document.querySelectorAll('[role="menu"], [data-radix-menu-content], .fs-context-menu-module-content, .mantine-Menu-dropdown');
-      if (activeMenus.length === 0) return;
-
-      for (const menu of activeMenus) {
-        checkAndInjectTagsMenuItem(menu);
+    let menuDebounceTimer = null;
+    const observer = new MutationObserver((mutations) => {
+      let maybeMenu = false;
+      for (let i = 0; i < mutations.length; i++) {
+        const added = mutations[i].addedNodes;
+        for (let j = 0; j < added.length; j++) {
+          const n = added[j];
+          if (n.nodeType === 1 && !n.classList?.contains('ra-tracklist-row') && !n.classList?.contains('fs-track-tag-badge')) {
+            maybeMenu = true;
+            break;
+          }
+        }
+        if (maybeMenu) break;
       }
+      if (!maybeMenu || menuDebounceTimer) return;
+      menuDebounceTimer = setTimeout(() => {
+        menuDebounceTimer = null;
+        const activeMenus = document.querySelectorAll('[role="menu"], [data-radix-menu-content], .fs-context-menu-module-content, .mantine-Menu-dropdown');
+        for (const menu of activeMenus) {
+          checkAndInjectTagsMenuItem(menu);
+        }
+      }, 24);
     });
     window.__feishinContextMenuObserver = observer;
 

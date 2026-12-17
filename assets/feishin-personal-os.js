@@ -85,19 +85,23 @@ if (typeof window !== 'undefined') {
   enforceDefaultHomeRoute();
 
   // Auto-reconexão resiliente ao servidor Demo caso caia na tela action-required
-  setInterval(() => {
+  const checkActionRequiredReconnect = () => {
+    if (document.hidden) return;
     if (window.location.hash && window.location.hash.includes('action-required')) {
-      const candidates = Array.from(document.querySelectorAll('button, div, [role="button"]'));
-      const srvBtn = candidates.find(el => {
+      const candidates = document.querySelectorAll('button, [role="button"], .mantine-UnstyledButton-root');
+      for (let i = 0; i < candidates.length; i++) {
+        const el = candidates[i];
         const t = (el.textContent || '').trim();
-        return (t.includes('Feishin Cloud Demo') || t.includes('Navidrome')) && (el.tagName === 'BUTTON' || el.classList.contains('mantine-UnstyledButton-root') || el.getAttribute('role') === 'button');
-      });
-      if (srvBtn) {
-        console.log('[Personal OS Auto-Connect] Reconectando automaticamente ao servidor Demo...');
-        srvBtn.click();
+        if (t.includes('Feishin Cloud Demo') || t.includes('Navidrome')) {
+          console.log('[Personal OS Auto-Connect] Reconectando automaticamente ao servidor Demo...');
+          el.click();
+          break;
+        }
       }
     }
-  }, 1200);
+  };
+  window.addEventListener('hashchange', () => setTimeout(checkActionRequiredReconnect, 800), { passive: true });
+  setInterval(checkActionRequiredReconnect, 1500);
 
   // 1. Shaders & Background Galleries Catalog (Binaural Pro Engine)
   const GALLERIES = {
@@ -285,7 +289,7 @@ if (typeof window !== 'undefined') {
   let isRotative = localStorage.getItem('feishin_shader_rotative') !== 'false';
   let rotativeSeconds = parseInt(localStorage.getItem('feishin_shader_rotative_sec') || '3', 10);
   let isEcoMode = localStorage.getItem('feishin_shader_eco') === 'true';
-  let glassBlur = parseInt(localStorage.getItem('personal_os_glass_blur') || '28', 10);
+  let glassBlur = parseInt(localStorage.getItem('personal_os_glass_blur') || '18', 10);
   let shaderDim = parseInt(localStorage.getItem('personal_os_shader_dim') || '25', 10);
   function shuffleShaderOrder(items, avoidFirst) {
     const arr = [...items];
@@ -575,7 +579,7 @@ if (typeof window !== 'undefined') {
   function startRotative() {
     stopRotative();
     rotativeTimer = setInterval(() => {
-      if (isEcoMode) return;
+      if (isEcoMode || document.hidden) return;
       cycleBgNow();
     }, rotativeSeconds * 1000);
   }
@@ -1134,12 +1138,19 @@ if (typeof window !== 'undefined') {
 
     ensureSidebarItem();
 
-    // Reconnect whenever React reconciles/updates DOM
+    // Reconnect whenever React reconciles/updates DOM (debounced para evitar reflow no scroll)
     if (!window.__PERSONAL_OS_SIDEBAR_OBSERVER__) {
-      window.__PERSONAL_OS_SIDEBAR_OBSERVER__ = new MutationObserver(() => {
-        ensureSidebarItem();
-      });
-      window.__PERSONAL_OS_SIDEBAR_OBSERVER__.observe(document.body, { childList: true, subtree: true });
+      let sidebarSyncTimer = null;
+      const scheduleSidebarSync = () => {
+        if (sidebarSyncTimer) return;
+        sidebarSyncTimer = setTimeout(() => {
+          sidebarSyncTimer = null;
+          ensureSidebarItem();
+        }, 120);
+      };
+      window.__PERSONAL_OS_SIDEBAR_OBSERVER__ = new MutationObserver(scheduleSidebarSync);
+      window.__PERSONAL_OS_SIDEBAR_OBSERVER__.observe(document.getElementById('root') || document.body, { childList: true, subtree: true });
+      window.addEventListener('hashchange', scheduleSidebarSync, { passive: true });
     }
 
     backdrop.addEventListener('click', (e) => {
@@ -1354,8 +1365,16 @@ if (typeof window !== 'undefined') {
     initPlayerKillSwitch();
     initSingleClickTrackPlayback();
     initUnitaryQueueSystem();
-    setInterval(initUnitaryQueueSystem, 500);
+    const qInitTimerOs = setInterval(() => {
+      if (document.hidden) return;
+      if (window.__FEISHIN_UNITARY_QUEUE_ENGINE_READY__) {
+        clearInterval(qInitTimerOs);
+      } else {
+        initUnitaryQueueSystem();
+      }
+    }, 500);
 
+    let coverDebounceTimer = null;
     const enforcePlayerCoverArt = () => {
       const sidebarImg = document.querySelector('.fs-sidebar-module-image-container');
       if (sidebarImg) {
@@ -1363,8 +1382,14 @@ if (typeof window !== 'undefined') {
         if (btn) btn.click();
       }
     };
-    const coverObserver = new MutationObserver(enforcePlayerCoverArt);
-    coverObserver.observe(document.body, { childList: true, subtree: true });
+    const coverObserver = new MutationObserver(() => {
+      if (coverDebounceTimer) return;
+      coverDebounceTimer = setTimeout(() => {
+        coverDebounceTimer = null;
+        enforcePlayerCoverArt();
+      }, 200);
+    });
+    coverObserver.observe(document.getElementById('root') || document.body, { childList: true, subtree: true });
     enforcePlayerCoverArt();
 
     // Loop checking until setWebGLBackground is available
@@ -1501,7 +1526,7 @@ if (typeof window !== 'undefined') {
 
     // Interval to keep mini panel state sync in real time (apenas quando o mini painel estiver aberto)
     setInterval(() => {
-      if (isTrayPanelVisible) broadcastState();
+      if (!document.hidden && isTrayPanelVisible) broadcastState();
     }, 1000);
 
     // Subscribe to IPC events if available
@@ -1572,10 +1597,15 @@ if (typeof window !== 'undefined') {
       }
     };
 
+    let fsDebounceTimer = null;
     const fsObserver = new MutationObserver(() => {
-      checkFullScreenPlayer();
+      if (fsDebounceTimer) return;
+      fsDebounceTimer = setTimeout(() => {
+        fsDebounceTimer = null;
+        checkFullScreenPlayer();
+      }, 150);
     });
-    fsObserver.observe(document.body, { childList: true, subtree: true });
+    fsObserver.observe(document.getElementById('root') || document.body, { childList: true, subtree: true });
 
     // 3. Garantir natureza Real Full Screen nativa ao carregar no macOS
     setTimeout(() => {

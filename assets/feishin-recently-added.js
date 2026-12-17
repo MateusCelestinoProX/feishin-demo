@@ -1362,16 +1362,19 @@
   function ensureRouteObserver() {
     if (routeObserver) return;
     try {
+      let routeDebounceTimer = null;
       routeObserver = new MutationObserver(() => {
-        if (window.location.hash.includes('recently-added')) {
+        if (!window.location.hash.includes('recently-added') || routeDebounceTimer) return;
+        routeDebounceTimer = setTimeout(() => {
+          routeDebounceTimer = null;
           const mainContainer = getMountContainer();
           const viewContainer = document.getElementById('feishin-recently-added-view');
           if (mainContainer && (!viewContainer || viewContainer.parentElement !== mainContainer)) {
             scheduleMount();
           }
-        }
+        }, 120);
       });
-      routeObserver.observe(document.body, { childList: true, subtree: true });
+      routeObserver.observe(document.getElementById('root') || document.body, { childList: true, subtree: true });
     } catch (e) {}
   }
 
@@ -1585,6 +1588,7 @@
 
   // Periodic polling fallback a cada 45 segundos
   setInterval(() => {
+    if (document.hidden) return;
     if (window.location.hash.includes('recently-added')) {
       loadInitialSongs();
     }

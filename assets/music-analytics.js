@@ -1298,6 +1298,7 @@
     scheduleMount();
   });
   setInterval(() => {
+    if (document.hidden) return;
     const hash = window.location.hash || '';
     const shouldShow = hash.includes('analytics') || (activeTab === 'analytics' && (hash === '#/' || hash === '' || hash.includes('home')));
     const dash = document.getElementById('feishin-analytics-dashboard');
@@ -1306,7 +1307,7 @@
     } else if (!shouldShow && dash && dash.style.display !== 'none') {
       scheduleMount();
     }
-  }, 250);
+  }, 1500);
 
   const domObserver = new MutationObserver((mutations) => {
     let shouldSchedule = false;
