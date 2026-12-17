@@ -13,7 +13,7 @@ export const getOptimizedDPR = () => {
   if (typeof window !== 'undefined') {
     try {
       const override = localStorage.getItem('feishin_shader_dpr');
-      if (override === 'high') return Math.min(window.devicePixelRatio || 1, 1.5);
+      if (override === 'high') return ((typeof window !== 'undefined' && window.devicePixelRatio > 1.5) ? 0.5 : 0.65);
       const parsed = override ? parseFloat(override) : NaN;
       if (Number.isFinite(parsed) && parsed >= 0.25 && parsed <= 2) return parsed;
     } catch (e) {}
@@ -23,7 +23,7 @@ export const getOptimizedDPR = () => {
       // Shaders ficam sob Liquid Glass blur: 0.5x em Retina (~56% menos fragmentos) com visual idêntico
       return dpr > 1.5 ? 0.5 : 0.65;
     }
-    if (dpr > 1.5) return 0.65;
+    if (dpr > 1.5) return 0.5;
     return 0.85;
   }
   return 0.5;
@@ -498,7 +498,7 @@ function initSideRays(ctn, opts = {}) {
   const renderer = new Renderer({
     dpr: getOptimizedDPR(),
     alpha: true, powerPreference: 'low-power'
-  });
+  , antialias: false});
   const gl = renderer.gl;
   gl.canvas.style.width = '100%';
   gl.canvas.style.height = '100%';
@@ -1448,7 +1448,7 @@ function initSoftAurora(container, opts = {}) {
   }
   `;
 
-  const renderer = new Renderer({ dpr: getOptimizedDPR(), alpha: true, premultipliedAlpha: false, powerPreference: 'low-power' });
+  const renderer = new Renderer({ dpr: getOptimizedDPR(), alpha: true, premultipliedAlpha: false, powerPreference: 'low-power' , antialias: false});
   const gl = renderer.gl;
   gl.clearColor(0, 0, 0, 0);
   const canvas = gl.canvas;
@@ -1655,7 +1655,7 @@ function initParticles(container, opts = {}) {
     dpr: getOptimizedDPR(),
     depth: false,
     alpha: true, powerPreference: 'low-power'
-  });
+  , antialias: false});
   const gl = renderer.gl;
   gl.clearColor(0, 0, 0, 0);
   const canvas = gl.canvas;
@@ -2383,7 +2383,7 @@ function initDarkVeil(ctn, opts = {}) {
   const renderer = new Renderer({
     dpr: getOptimizedDPR(),
     alpha: true, powerPreference: 'low-power'
-  });
+  , antialias: false});
 
   const gl = renderer.gl;
   gl.canvas.style.width = '100%';
@@ -3932,7 +3932,7 @@ function initFaultyTerminal(container, opts = {}) {
   `;
 
   const dpr = getOptimizedDPR();
-  const renderer = new Renderer({ dpr, powerPreference: 'low-power' });
+  const renderer = new Renderer({ dpr, powerPreference: 'low-power' , antialias: false});
   const gl = renderer.gl;
   gl.clearColor(0, 0, 0, 1);
   const canvas = gl.canvas;
@@ -6351,7 +6351,7 @@ function initOrb(container, opts = {}) {
     }
   `;
 
-  const renderer = new Renderer({ dpr: getOptimizedDPR(), alpha: true, premultipliedAlpha: false, powerPreference: 'low-power' });
+  const renderer = new Renderer({ dpr: getOptimizedDPR(), alpha: true, premultipliedAlpha: false, powerPreference: 'low-power' , antialias: false});
   const gl = renderer.gl;
   gl.clearColor(0, 0, 0, 0);
   const canvas = gl.canvas;
@@ -8236,7 +8236,7 @@ void main() {
 }
 `;
 
-  const renderer = new Renderer({ alpha: true, premultipliedAlpha: false, dpr: getOptimizedDPR(), powerPreference: 'low-power' });
+  const renderer = new Renderer({ alpha: true, premultipliedAlpha: false, dpr: getOptimizedDPR(), powerPreference: 'low-power' , antialias: false});
   const gl = renderer.gl;
   gl.clearColor(0, 0, 0, 0);
 
@@ -8383,7 +8383,7 @@ function initRippleGrid(container, opts = {}) {
   const renderer = new Renderer({
     dpr: getOptimizedDPR(),
     alpha: true, powerPreference: 'low-power'
-  });
+  , antialias: false});
   const gl = renderer.gl;
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -9023,7 +9023,7 @@ void main() {
 }
 `;
 
-  const renderer = new THREE_LIB.WebGLRenderer({ alpha: true, powerPreference: 'low-power' });
+  const renderer = new THREE_LIB.WebGLRenderer({ alpha: true, powerPreference: 'low-power' , antialias: false});
   renderer.setClearColor(0x000000, 0);
   renderer.setPixelRatio(getOptimizedDPR());
   renderer.domElement.style.width = '100%';
@@ -9837,7 +9837,7 @@ function initLineWaves(container, opts = {}) {
     ];
   }
 
-  const renderer = new Renderer({ alpha: true, premultipliedAlpha: false, dpr: getOptimizedDPR(), powerPreference: 'low-power' });
+  const renderer = new Renderer({ alpha: true, premultipliedAlpha: false, dpr: getOptimizedDPR(), powerPreference: 'low-power' , antialias: false});
   const gl = renderer.gl;
   gl.clearColor(0, 0, 0, 0);
 
@@ -10122,7 +10122,7 @@ function initAcidSquares(ctn, opts = {}) {
   ctn.appendChild(canvas);
 
   const geometry = new Triangle(gl);
-  const uStepsVal = detail === 'low' ? 20 : detail === 'high' ? 48 : 32;
+  const uStepsVal = detail === 'low' ? 16 : detail === 'high' ? 30 : 24;
 
   const vert = `#version 300 es
   in vec2 position; void main() { gl_Position = vec4(position, 0.0, 1.0); }`;
@@ -10151,7 +10151,7 @@ function initAcidSquares(ctn, opts = {}) {
     float spread = clamp(uSpread, 0.05, 0.6); float stepSize = max(uStepSize, 0.0005);
     float glowGain = max(uGlow, 0.0); vec3 tOffset = vec3(0.0, dent, travel);
     vec3 p = vec3(0.0); float s = 0.0; float glow = 0.0;
-    for (int i = 0; i < 64; i++) {
+    for (int i = 0; i < 32; i++) {
       if (float(i) >= uSteps) break;
       p += vec3(dir * s, s); vec3 q = p + tOffset;
       s += density - length(q.xz) + length(ceil(q).xy);
